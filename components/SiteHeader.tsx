@@ -41,7 +41,7 @@ export async function SiteHeader() {
               T
             </div>
           )}
-          <span className="text-sm font-light uppercase tracking-wordmark text-ink dark:text-white">
+          <span className="text-sm font-medium uppercase tracking-wordmark text-ink dark:text-white">
             {config.agency.name}
           </span>
         </Link>
@@ -51,7 +51,7 @@ export async function SiteHeader() {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className={`text-xs uppercase tracking-luxury text-ink/85 transition-colors hover:text-ink dark:text-white/85 dark:hover:text-white ${focusRing}`}
+                className={`text-xs font-medium uppercase tracking-luxury text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
               >
                 {link.label}
               </Link>
@@ -65,16 +65,16 @@ export async function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ubicación"
-            className={`-m-3 p-3 text-ink/85 transition-colors hover:text-ink dark:text-white/85 dark:hover:text-white ${focusRing}`}
+            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
           >
-            <MapPin size={18} strokeWidth={1.5} />
+            <MapPin size={20} strokeWidth={2} />
           </a>
           <a
             href={telHref(config.contact.phones[0])}
             aria-label="Llamar"
-            className={`-m-3 p-3 text-ink/85 transition-colors hover:text-ink dark:text-white/85 dark:hover:text-white ${focusRing}`}
+            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
           >
-            <Phone size={18} strokeWidth={1.5} />
+            <Phone size={20} strokeWidth={2} />
           </a>
           <div className="nav:hidden">
             <MobileNav

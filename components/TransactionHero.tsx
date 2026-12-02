@@ -9,7 +9,7 @@ import { displayPrice } from "@/lib/properties";
 import { zonePlace } from "@/lib/zones";
 import type { Property } from "@/types/property";
 
-const textShadow = "[text-shadow:0_1px_6px_rgba(0,0,0,0.5)]";
+const textShadow = "[text-shadow:0_1px_3px_rgba(0,0,0,0.55),0_2px_14px_rgba(0,0,0,0.5)]";
 
 export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: Property[] }) {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -86,7 +86,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
                 Ref. {current.id} · {tag}
               </p>
               <div className="mt-2 md:flex md:items-baseline md:justify-between md:gap-8">
-                <h3 className={`font-display text-3xl font-normal tracking-tight sm:text-4xl md:max-w-[70%] ${textShadow}`}>
+                <h3 className={`font-display text-3xl font-semibold tracking-tight sm:text-4xl md:max-w-[70%] ${textShadow}`}>
                   <Link
                     href={`/propiedades/${current.id}`}
                     className="pointer-events-auto focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
