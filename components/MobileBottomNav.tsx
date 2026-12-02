@@ -37,7 +37,7 @@ export function MobileBottomNav() {
                 className={cn(
                   itemClass,
                   active
-                    ? "bg-brand text-white"
+                    ? "bg-blue-900 text-white dark:bg-blue-700"
                     : "text-ink-muted hover:bg-hairline hover:text-ink active:bg-hairline",
                 )}
               >
