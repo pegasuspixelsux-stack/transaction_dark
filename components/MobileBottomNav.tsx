@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { label: "Inicio", href: "/", icon: House, match: (p: string) => p === "/" },
   { label: "Destacados", href: "/#destacados", icon: Star, match: () => false },
+  { label: "Propiedades", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
   { label: "Nosotros", href: "/#quienes-somos", icon: Users, match: () => false },
-  { label: "Catálogo", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
   { label: "Contacto", href: "/#contacto", icon: Mail, match: () => false },
 ];
 
