@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/lib/theme-context";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { montserrat, playfair } from "@/lib/fonts";
 import { getSiteConfig } from "@/lib/server/public-config";
 import { brandingMetadata } from "@/lib/server/site-metadata";
@@ -32,10 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-surface text-ink dark:bg-zinc-950 dark:text-white">
+      <body className="min-h-full flex flex-col pb-52 sm:pb-0 bg-surface text-ink dark:bg-zinc-950 dark:text-white">
         <ThemeProvider>
           <SiteHeader />
           {children}
+          <MobileBottomNav />
         </ThemeProvider>
       </body>
     </html>

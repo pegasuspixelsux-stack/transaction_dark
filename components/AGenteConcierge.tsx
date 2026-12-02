@@ -130,6 +130,19 @@ export function AGenteConcierge({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // The mobile bottom nav hosts the AGENTE button: tell it we are mounted and let it open the panel.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("agente:open", onOpen);
+    document.body.dataset.agente = "1";
+    window.dispatchEvent(new Event("agente:ready"));
+    return () => {
+      window.removeEventListener("agente:open", onOpen);
+      delete document.body.dataset.agente;
+      window.dispatchEvent(new Event("agente:gone"));
+    };
+  }, []);
+
   useEffect(() => {
     let seen = false;
     try {
@@ -224,7 +237,7 @@ export function AGenteConcierge({
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[#0d0d0d] px-5 py-3.5 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="fixed bottom-56 right-6 max-sm:hidden sm:bottom-6 z-50 flex items-center gap-2.5 bg-[#0d0d0d] px-5 py-3.5 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
             aria-label="Abrir el asistente AGENTE"
           >
             <MessageCircle className="size-4 text-sky-400" />
@@ -243,7 +256,7 @@ export function AGenteConcierge({
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
             role="dialog"
             aria-label="Asistente AGENTE"
-            className="fixed bottom-6 right-6 z-50 flex w-[calc(100vw-3rem)] max-w-sm origin-bottom-right flex-col border border-white/10 bg-[#0b0b0b] text-[#f5f5f0] shadow-[0_20px_70px_rgba(0,0,0,0.4)]"
+            className="fixed bottom-56 right-6 sm:bottom-6 z-50 flex w-[calc(100vw-3rem)] max-w-sm origin-bottom-right flex-col border border-white/10 bg-[#0b0b0b] text-[#f5f5f0] shadow-[0_20px_70px_rgba(0,0,0,0.4)]"
           >
             <header className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div className="flex items-center gap-2.5">

@@ -1,5 +1,4 @@
 import { TransactionHero } from "@/components/TransactionHero";
-import { ValuePropositions } from "@/components/ValuePropositions";
 import { FeaturedProperties } from "@/components/FeaturedProperties";
 import { Zones } from "@/components/Zones";
 import { BrandStatement } from "@/components/BrandStatement";
@@ -18,7 +17,6 @@ export default async function Home() {
   return (
     <>
       <TransactionHero properties={heroProperties} />
-      <ValuePropositions />
       <BrandStatement />
       <FeaturedProperties />
       <Zones />
