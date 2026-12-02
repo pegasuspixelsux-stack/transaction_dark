@@ -457,8 +457,8 @@ export function PropertyForm({
         <p className="mb-2 text-footnote font-medium text-admin-ink">Fotos ({form.photos.length}/{MAX_PHOTOS})</p>
         <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-admin-line px-4 py-6 text-center text-admin-muted focus-within:ring-2 focus-within:ring-admin-ink">
           <Upload className="size-5" aria-hidden />
-          <span className="text-sm">{uploading ? "Subiendo…" : "Subir fotos (JPG, PNG o WebP, se convierten a WebP, hasta 10 MB cada una)"}</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" disabled={uploading} onChange={onPickImages} />
+          <span className="text-sm">{uploading ? "Subiendo…" : "Subir fotos (JPG, PNG, WebP o AVIF, se convierten a WebP, hasta 10 MB cada una)"}</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="sr-only" disabled={uploading} onChange={onPickImages} />
         </label>
         {uploadError ? <p role="alert" className="mt-2 text-sm text-admin-bad">{uploadError}</p> : null}
         <div className="mt-4 flex gap-2">

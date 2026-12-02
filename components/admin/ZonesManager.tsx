@@ -148,11 +148,11 @@ function ZoneForm({
           >
             <Upload className="size-4" aria-hidden />
             {uploading ? "Subiendo…" : form.image ? "Cambiar imagen" : "Subir imagen"}
-            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading} onChange={onPickImage} />
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" disabled={uploading} onChange={onPickImage} />
           </label>
         </div>
         <p className={cn("mt-2 text-sm", errors.image ? "text-admin-bad" : "text-admin-muted")} role={errors.image ? "alert" : undefined}>
-          {errors.image || "JPG, PNG o WebP hasta 10 MB; se convierte a WebP."}
+          {errors.image || "JPG, PNG, WebP o AVIF hasta 10 MB; se convierte a WebP."}
         </p>
       </div>
 

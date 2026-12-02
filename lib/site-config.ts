@@ -64,7 +64,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   contact: {
     phones: ["+598 42 000 000", "+598 42 000 001"],
-    emails: ["hello@transaction.example", "sales@transaction.example"],
+    emails: ["ventas@transactionprop.com", "sales@transaction.example"],
   },
   whatsapp: {
     primary: {

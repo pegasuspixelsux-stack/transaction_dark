@@ -125,9 +125,9 @@ async function encode(
   return new File([blob], file.name.replace(/\.[^.]+$/, "") + EXT[type], { type });
 }
 
-/** Upload one JPG/PNG/WebP into an ImageKit folder (e.g. "/properties") and return its URL. */
+/** Upload one JPG/PNG/WebP/AVIF into an ImageKit folder (e.g. "/properties") and return its URL. */
 export async function uploadImage(file: File, folder: string, options: UploadOptions = {}): Promise<string> {
-  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(`${file.name}: usá una imagen JPG, PNG o WebP.`);
+  if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) throw new Error(`${file.name}: usá una imagen JPG, PNG, WebP o AVIF.`);
   if (file.size > MAX_BYTES) throw new Error(`${file.name}: supera los 10 MB.`);
   const encoded = await encode(file, options);
   const authRes = await fetch("/api/admin/imagekit-auth", { cache: "no-store" });

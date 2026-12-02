@@ -320,7 +320,7 @@ export function ConfigManager() {
           <p className="mt-1 max-w-prose text-footnote text-admin-muted">
             Se muestra junto al nombre en el menú superior, el pie de página y el panel. Subí una versión para fondos
             claros y otra para fondos oscuros (tema oscuro del sitio y barra lateral del panel). Si subís solo una, se usa
-            en ambos. PNG, JPG o WebP: se recorta el margen vacío, se achica a 320 px y se convierte a WebP.
+            en ambos. PNG, JPG, WebP o AVIF: se recorta el margen vacío, se achica a 320 px y se convierte a WebP.
           </p>
           <div className="mt-5 grid gap-6 sm:grid-cols-2">
             {LOGO_SLOTS.map(({ field, title, bg, mutedText }) => {
@@ -350,7 +350,7 @@ export function ConfigManager() {
                       {busy ? "Subiendo…" : url ? "Cambiar" : "Subir"}
                       <input
                         type="file"
-                        accept="image/png,image/webp,image/jpeg"
+                        accept="image/png,image/webp,image/jpeg,image/avif"
                         aria-label={`Subir ${title.toLowerCase()}`}
                         className="sr-only"
                         disabled={logoUploading !== null}
@@ -420,7 +420,7 @@ export function ConfigManager() {
                       {busy ? "Subiendo…" : url ? "Cambiar" : "Subir"}
                       <input
                         type="file"
-                        accept="image/png,image/webp,image/jpeg"
+                        accept="image/png,image/webp,image/jpeg,image/avif"
                         aria-label={`Subir ${title.toLowerCase()}`}
                         className="sr-only"
                         disabled={logoUploading !== null}
