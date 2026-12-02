@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col pb-28 sm:pb-0 bg-surface text-ink dark:bg-zinc-950 dark:text-white">
+      <body className="min-h-full flex flex-col overflow-x-clip pb-28 sm:pb-0 bg-surface text-ink dark:bg-zinc-950 dark:text-white">
         <ThemeProvider>
           <SiteHeader />
           {children}

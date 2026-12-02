@@ -49,6 +49,7 @@
    toolbars, and rubber-banding doesn't expose it. */
 html {
   min-height: 100lvh;
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
