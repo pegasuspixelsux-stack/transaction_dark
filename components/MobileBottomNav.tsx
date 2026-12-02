@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { House, LayoutGrid, Mail, MapPin, MessageCircle } from "lucide-react";
+import { House, LayoutGrid, Mail, TrendingUp, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { label: "Inicio", href: "/", icon: House, match: (p: string) => p === "/" },
+  { label: "Inversiones", href: "/inversiones", icon: TrendingUp, match: (p: string) => p.startsWith("/inversiones") },
   { label: "Catálogo", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
-  { label: "Zonas", href: "/#zonas", icon: MapPin, match: () => false },
+  { label: "Nosotros", href: "/#nosotros", icon: Users, match: () => false },
   { label: "Contacto", href: "/#contacto", icon: Mail, match: () => false },
 ];
 
@@ -18,23 +18,9 @@ const itemClass =
 
 /**
  * Floating pill stuck to the bottom of the screen, with a button for each section. Mobile only.
- * The last button opens the AGENTE assistant; it appears only on pages where the assistant is mounted.
  */
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const [agent, setAgent] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setAgent(document.body.dataset.agente === "1");
-    sync();
-    window.addEventListener("agente:ready", sync);
-    window.addEventListener("agente:gone", sync);
-    return () => {
-      window.removeEventListener("agente:ready", sync);
-      window.removeEventListener("agente:gone", sync);
-    };
-  }, []);
-
   return (
     <nav
       aria-label="Navegación principal"
@@ -61,19 +47,6 @@ export function MobileBottomNav() {
             </li>
           );
         })}
-        {agent ? (
-          <li>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event("agente:open"))}
-              aria-label="Abrir el asistente AGENTE"
-              className={cn(itemClass, "w-full text-ink-muted hover:bg-surface-raised hover:text-ink active:bg-surface-raised")}
-            >
-              <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
-              Agente
-            </button>
-          </li>
-        ) : null}
       </ul>
     </nav>
   );
