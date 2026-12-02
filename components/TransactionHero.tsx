@@ -81,6 +81,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         <div className="container-page !px-6 pb-[calc(2rem+15dvh)] pt-4 sm:pb-8">
           {current ? (
             <div key={current.id}>
+              <p className={`mb-2 text-xl md:hidden ${textShadow}`}>{displayPrice(current)}</p>
               <p className={`text-xs uppercase tracking-luxury text-white/80 ${textShadow}`}>
                 Ref. {current.id} · {tag}
               </p>
