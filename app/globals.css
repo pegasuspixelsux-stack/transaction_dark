@@ -45,6 +45,12 @@
   color-scheme: light;
 }
 
+/* Height from the screen bottom to the horizontal midline of the mobile bottom-nav pill
+   (pill is 3.75rem tall, sits max(0.75rem, safe-area) above the bottom). */
+:root {
+  --nav-mid: calc(max(0.75rem, env(safe-area-inset-bottom)) + 1.875rem);
+}
+
 /* iOS Safari: root is at least the large viewport so no default-white canvas shows under the
    toolbars, and rubber-banding doesn't expose it. */
 html {
