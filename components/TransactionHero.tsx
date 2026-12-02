@@ -44,10 +44,10 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         className="absolute inset-0 bg-[radial-gradient(120%_95%_at_0%_100%,rgba(0,0,0,0.62),rgba(0,0,0,0.18)_38%,transparent_70%)]"
       />
 
-      {/* Mobile: soft top fade behind the transparent nav / iPhone status bar. */}
+      {/* Soft white top fade behind the transparent nav / iPhone status bar. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-[calc(10rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 via-50% to-transparent md:hidden"
+        className="absolute inset-x-0 top-0 h-[calc(10rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 via-50% to-transparent dark:from-zinc-950/85 dark:via-zinc-950/35 md:h-40"
       />
 
       {/* Mobile: dark scrim behind the property text. */}

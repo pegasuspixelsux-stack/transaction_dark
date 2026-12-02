@@ -8,7 +8,7 @@ import { brandingMetadata } from "@/lib/server/site-metadata";
 import "../globals.css";
 
 /** Let the page run under the iPhone status bar / notch (hero is full-bleed). */
-export const viewport: Viewport = { viewportFit: "cover" };
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };
 
 /** Title, description, favicon and share preview from the saved settings (Configuración del sitio). */
 export async function generateMetadata(): Promise<Metadata> {

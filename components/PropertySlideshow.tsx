@@ -57,7 +57,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
 
   return (
     <>
-    <section className="relative h-[80dvh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
+    <section className="relative h-[max(50dvh,calc(100dvh-var(--nav-mid)-10rem))] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
       {/* Images */}
       {images.map((image, index) => (
         <div
@@ -76,6 +76,12 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
           />
         </div>
       ))}
+
+      {/* White fade so the transparent top nav stays legible over any photo. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-[calc(8rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 to-transparent dark:from-zinc-950/85 dark:via-zinc-950/35 md:h-36"
+      />
 
       {/* Watermark */}
       <div className="pointer-events-none absolute inset-0 z-10 flex select-none items-center justify-center">
@@ -107,7 +113,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
       </button>
 
       {/* Bottom-left overlay, aligned with the 1000px page grid */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-10 md:pointer-events-auto md:bottom-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 md:pointer-events-auto md:bottom-8">
         <div className="mx-auto flex w-full max-w-[calc(1000px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
           {/* Takes all the width left of the slide controls (the title truncates inside it). */}
           <div className="relative isolate min-w-0 flex-1">
