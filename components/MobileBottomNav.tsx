@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LayoutGrid, Mail, TrendingUp, Users } from "lucide-react";
+import { House, LayoutGrid, Mail, Star, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { label: "Inicio", href: "/", icon: House, match: (p: string) => p === "/" },
-  { label: "Inversiones", href: "/inversiones", icon: TrendingUp, match: (p: string) => p.startsWith("/inversiones") },
+  { label: "Destacados", href: "/#destacados", icon: Star, match: () => false },
   { label: "Catálogo", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
   { label: "Nosotros", href: "/#nosotros", icon: Users, match: () => false },
   { label: "Contacto", href: "/#contacto", icon: Mail, match: () => false },
