@@ -45,6 +45,13 @@
   color-scheme: light;
 }
 
+/* iOS Safari: root is at least the large viewport so no default-white canvas shows under the
+   toolbars, and rubber-banding doesn't expose it. */
+html {
+  min-height: 100lvh;
+  overscroll-behavior-y: none;
+}
+
 html.dark {
   color-scheme: dark;
   background-color: #0a1a2e !important;

@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es-UY"
       suppressHydrationWarning
-      className={`${playfair.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${playfair.variable} ${montserrat.variable} min-h-full antialiased`}
     >
       <head>
         {/* Light by default; apply the saved choice before first paint to avoid a flash. */}
