@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/lib/theme-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
@@ -6,6 +6,9 @@ import { montserrat, playfair } from "@/lib/fonts";
 import { getSiteConfig } from "@/lib/server/public-config";
 import { brandingMetadata } from "@/lib/server/site-metadata";
 import "../globals.css";
+
+/** Let the page run under the iPhone status bar / notch (hero is full-bleed). */
+export const viewport: Viewport = { viewportFit: "cover" };
 
 /** Title, description, favicon and share preview from the saved settings (Configuración del sitio). */
 export async function generateMetadata(): Promise<Metadata> {
