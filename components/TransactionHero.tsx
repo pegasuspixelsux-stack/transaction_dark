@@ -47,7 +47,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
       {/* Mobile: soft top fade behind the transparent nav / iPhone status bar. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 via-black/20 to-transparent md:hidden"
+        className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/80 via-white/30 to-transparent md:hidden"
       />
 
       {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
