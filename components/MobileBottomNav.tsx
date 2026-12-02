@@ -24,7 +24,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] transform-gpu will-change-transform px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] transform-gpu will-change-transform px-3 pb-[max(10px,env(safe-area-inset-bottom))] sm:hidden"
     >
       <ul className="pointer-events-auto mx-auto grid max-w-md auto-cols-fr grid-flow-col gap-1 rounded-full border border-hairline bg-surface-raised/90 p-1.5 shadow-lg shadow-slate-900/15 backdrop-blur-md">
         {ITEMS.map(({ label, href, icon: Icon, match }) => {
