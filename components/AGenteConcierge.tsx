@@ -237,7 +237,7 @@ export function AGenteConcierge({
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            className="fixed bottom-28 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center gap-2.5 bg-[#0d0d0d] px-5 py-3.5 max-sm:size-14 max-sm:rounded-full max-sm:bg-blue-950 max-sm:p-0 max-sm:hover:bg-blue-900 dark:max-sm:bg-blue-800 dark:max-sm:hover:bg-blue-700 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="fixed bottom-28 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center gap-2.5 bg-[#0d0d0d] px-5 py-3.5 max-sm:size-14 max-sm:rounded-full max-sm:bg-blue-950 max-sm:p-0 max-sm:hover:bg-blue-900 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
             aria-label="Abrir el asistente AGENTE"
           >
             <MessageCircle className="size-4 text-sky-400 max-sm:size-6 max-sm:text-white" />

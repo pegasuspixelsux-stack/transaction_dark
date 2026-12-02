@@ -33,16 +33,16 @@ export function InvestmentsHighlights() {
   }, [cycling]);
 
   return (
-    <ul className="divide-y divide-hairline border-y border-hairline dark:divide-white/10 dark:border-white/10">
+    <ul className="divide-y divide-hairline border-y border-hairline">
       {HIGHLIGHTS.map(({ icon: Icon, label }, index) => (
         <li
           key={label}
           className={cn(
-            "flex items-center gap-4 py-5 text-lg font-medium text-ink transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none dark:text-white",
+            "flex items-center gap-4 py-5 text-lg font-medium text-ink transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ",
             cycling && (index === active ? "translate-x-2 opacity-100" : "opacity-40"),
           )}
         >
-          <Icon className="size-5 shrink-0 text-blue-800 dark:text-blue-100" strokeWidth={1.5} aria-hidden />
+          <Icon className="size-5 shrink-0 text-blue-800" strokeWidth={1.5} aria-hidden />
           {label}
         </li>
       ))}

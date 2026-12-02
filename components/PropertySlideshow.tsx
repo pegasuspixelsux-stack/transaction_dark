@@ -3,6 +3,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { TopFade } from "@/components/TopFade";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
 import { HERO_LOADED_EVENT, HERO_LOADED_FLAG } from "@/components/HeroReveal";
 
@@ -77,11 +78,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
         </div>
       ))}
 
-      {/* White fade so the transparent top nav stays legible over any photo. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-[calc(8rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 to-transparent dark:from-zinc-950/85 dark:via-zinc-950/35 md:h-36"
-      />
+      <TopFade />
 
       {/* Watermark */}
       <div className="pointer-events-none absolute inset-0 z-10 flex select-none items-center justify-center">

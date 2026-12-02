@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function InversionesPage() {
   return (
     <>
-      <main className="pt-16 sm:pt-20">
+      <main className="pt-[calc(4rem+env(safe-area-inset-top))] sm:pt-20">
         <InvestmentSections />
       </main>
       <SiteFooter />

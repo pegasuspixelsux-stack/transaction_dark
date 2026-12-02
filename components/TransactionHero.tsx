@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Trident } from "@/components/Trident";
+import { TopFade } from "@/components/TopFade";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
 import { displayPrice } from "@/lib/properties";
 import { zonePlace } from "@/lib/zones";
@@ -28,7 +29,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
   const tag = current ? zonePlace(current.zone, current.city) : "";
 
   return (
-    <section className="relative flex h-[115lvh] sm:h-lvh sm:min-h-dvh w-full flex-col overflow-hidden bg-surface dark:bg-zinc-950">
+    <section className="relative flex h-[115lvh] sm:h-lvh sm:min-h-dvh w-full flex-col overflow-hidden bg-surface">
       {HERO_PROPERTIES.length > 0 ? (
         <HeroSlideshow properties={HERO_PROPERTIES} active={activeSlide} />
       ) : null}
@@ -44,11 +45,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         className="absolute inset-0 bg-[radial-gradient(120%_95%_at_0%_100%,rgba(0,0,0,0.62),rgba(0,0,0,0.18)_38%,transparent_70%)]"
       />
 
-      {/* Soft white top fade behind the transparent nav / iPhone status bar. */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[calc(10rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 via-50% to-transparent dark:from-zinc-950/85 dark:via-zinc-950/35 md:h-40"
-      />
+      <TopFade />
 
       {/* Mobile: dark scrim behind the property text. */}
       <div

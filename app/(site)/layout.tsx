@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { ThemeProvider } from "@/lib/theme-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { montserrat, playfair } from "@/lib/fonts";
@@ -27,21 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${playfair.variable} ${montserrat.variable} min-h-full antialiased`}
     >
-      <head>
-        {/* Light by default; apply the saved choice before first paint to avoid a flash. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('theme-v2')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col overflow-x-clip pb-28 sm:pb-0 bg-surface text-ink dark:bg-zinc-950 dark:text-white">
-        <ThemeProvider>
-          <SiteHeader />
-          {children}
-          <MobileBottomNav />
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col overflow-x-clip pb-28 sm:pb-0 bg-surface text-ink">
+        <SiteHeader />
+        {children}
+        <MobileBottomNav />
       </body>
     </html>
   );

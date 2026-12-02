@@ -13,10 +13,10 @@ interface PropertyInquiryActionsProps {
 }
 
 const actionClass =
-  "inline-flex min-h-11 items-center gap-2 border border-blue-800 dark:border-blue-100 px-6 py-3 text-sm uppercase tracking-luxury text-blue-800 dark:text-blue-100 transition-colors duration-200 hover:bg-blue-800 hover:text-white dark:hover:bg-blue-100/15 active:bg-blue-900 active:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex min-h-11 items-center gap-2 border border-blue-800 px-6 py-3 text-sm uppercase tracking-luxury text-blue-800 transition-colors duration-200 hover:bg-blue-800 hover:text-white active:bg-blue-900 active:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink";
 const labelClass = "text-xs uppercase tracking-luxury text-ink-muted";
 const fieldClass =
-  "min-h-11 border border-hairline bg-surface px-4 py-3 text-sm text-ink transition-colors duration-200 placeholder:text-ink-muted hover:border-ink/40 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ink disabled:opacity-60 dark:bg-white/5";
+  "min-h-11 border border-hairline bg-surface px-4 py-3 text-sm text-ink transition-colors duration-200 placeholder:text-ink-muted hover:border-ink/40 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ink disabled:opacity-60 ";
 const submitClass =
   "inline-flex min-h-11 items-center justify-center gap-2 border border-ink/30 px-8 text-xs uppercase tracking-luxury transition-colors duration-200 hover:bg-brand hover:text-surface active:bg-brand/90 active:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
@@ -128,7 +128,7 @@ Gracias.`,
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto border border-hairline bg-surface p-0 text-ink backdrop:bg-ink/60 dark:bg-[#0a1a2e]"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto border border-hairline bg-surface p-0 text-ink backdrop:bg-ink/60"
       >
         {open ? (
           <div className="p-6 sm:p-8">
@@ -184,7 +184,7 @@ Gracias.`,
       {notice ? (
         <p
           role="status"
-          className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-md border border-hairline bg-surface px-5 py-4 text-sm text-ink shadow-lg dark:bg-[#0a1a2e]"
+          className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-md border border-hairline bg-surface px-5 py-4 text-sm text-ink shadow-lg"
         >
           {notice}
         </p>

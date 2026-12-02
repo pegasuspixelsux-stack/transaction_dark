@@ -51,7 +51,7 @@ export default async function PropiedadesPage({
   return (
     <>
     {/* Bottom padding matches the site's section rhythm before the footer. */}
-    <main className="container-page pb-24 pt-16 sm:pb-32 sm:pt-28">
+    <main className="container-page pb-24 pt-[calc(4.5rem+env(safe-area-inset-top))] sm:pb-32 sm:pt-28">
       <header className="mb-6 sm:mb-12 max-w-2xl">
         <p className="hidden sm:block text-xs uppercase tracking-luxury text-ink-muted">Cartera</p>
         <h1 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">
@@ -97,7 +97,7 @@ export default async function PropiedadesPage({
                   {page > 1 && (
                     <Link
                       href={`?page=${page - 1}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
-                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised dark:border-white/10 dark:hover:bg-zinc-900"
+                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised"
                     >
                       Anterior
                     </Link>
@@ -109,8 +109,8 @@ export default async function PropiedadesPage({
                       href={`?page=${p}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
                       className={`px-3 py-2 text-xs uppercase tracking-luxury transition-colors ${
                         p === page
-                          ? "border border-hairline bg-surface-raised dark:border-white/10 dark:bg-zinc-900"
-                          : "text-ink-muted hover:text-ink dark:text-white/90 dark:hover:text-white"
+                          ? "border border-hairline bg-surface-raised "
+                          : "text-ink-muted hover:text-ink "
                       }`}
                     >
                       {p}
@@ -120,7 +120,7 @@ export default async function PropiedadesPage({
                   {page < totalPages && (
                     <Link
                       href={`?page=${page + 1}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
-                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised dark:border-white/10 dark:hover:bg-zinc-900"
+                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised"
                     >
                       Siguiente
                     </Link>

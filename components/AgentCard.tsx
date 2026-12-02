@@ -5,7 +5,7 @@ import Image from "next/image";
 import { MessageCircle, Phone } from "lucide-react";
 
 const actionClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 border border-blue-800 px-5 py-3 text-sm uppercase tracking-luxury text-blue-800 transition-colors duration-200 hover:bg-blue-800 hover:text-white active:bg-blue-900 active:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink dark:border-blue-100 dark:text-blue-100 dark:hover:bg-blue-100/15";
+  "inline-flex min-h-11 items-center justify-center gap-2 border border-blue-800 px-5 py-3 text-sm uppercase tracking-luxury text-blue-800 transition-colors duration-200 hover:bg-blue-800 hover:text-white active:bg-blue-900 active:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink ";
 
 /** "+598 99 123 456" -> "59899123456" (wa.me) */
 const waDigits = (phone: string) => phone.replace(/\D/g, "");
@@ -58,29 +58,28 @@ export function AgentCard({
   return (
     <section
       aria-label="Agente de ventas"
-      className="mt-8 flex flex-col gap-5 border border-hairline p-5 dark:border-white/10"
+      className="mt-8 flex flex-col gap-5 border border-hairline p-5"
     >
       <div className="flex min-w-0 flex-1 items-center gap-4">
-        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-hairline bg-surface dark:border-white/10 dark:bg-white/5">
+        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-hairline bg-surface">
           {logos.light ? (
             <>
-              <Image src={logos.light} alt="" width={48} height={48} className="size-11 object-contain dark:hidden" />
-              <Image src={logos.dark} alt="" width={48} height={48} className="hidden size-11 object-contain dark:block" />
+              <Image src={logos.light} alt="" width={48} height={48} className="size-11 object-contain" />
             </>
           ) : (
-            <span aria-hidden className="font-display text-xl text-blue-800 dark:text-blue-100">
+            <span aria-hidden className="font-display text-xl text-blue-800">
               {name.charAt(0)}
             </span>
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/90">Agente de ventas</p>
-          <p className="mt-1 truncate font-display text-xl text-ink dark:text-white">{name}</p>
+          <p className="text-xs uppercase tracking-luxury text-ink-muted">Agente de ventas</p>
+          <p className="mt-1 truncate font-display text-xl text-ink">{name}</p>
           {phone ? (
             <a
               href={telHref(phone)}
               onClick={() => record("call")}
-              className="mt-0.5 inline-block text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink dark:text-white/90 dark:hover:text-white"
+              className="mt-0.5 inline-block text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               {phone}
             </a>

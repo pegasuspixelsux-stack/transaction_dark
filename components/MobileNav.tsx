@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink dark:focus-visible:outline-white";
+  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink ";
 
 /** Burger button + full-width dropdown panel with the main nav links. */
 export function MobileNav({
@@ -35,7 +35,7 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}
-        className={`-m-3 p-3 text-ink/85 transition-colors hover:text-ink dark:text-white/85 dark:hover:text-white ${focusRing}`}
+        className={`-m-3 p-3 text-ink/85 transition-colors hover:text-ink ${focusRing}`}
       >
         <Menu size={20} strokeWidth={1.5} />
       </button>
@@ -57,14 +57,14 @@ export function MobileNav({
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menú"
-                className="absolute right-0 top-0 w-1/2 min-w-60 max-w-sm pb-6 animate-[navSlide_250ms_ease-out] border-b border-l border-hairline bg-surface shadow-2xl dark:border-white/10 dark:bg-[#0a1a2e]"
+                className="absolute right-0 top-0 w-1/2 min-w-60 max-w-sm pb-6 animate-[navSlide_250ms_ease-out] border-b border-l border-hairline bg-surface shadow-2xl"
               >
                 <div className="flex justify-end px-6 py-5">
                   <button
                     type="button"
                     aria-label="Cerrar menú"
                     onClick={() => setOpen(false)}
-                    className={`-m-3 p-3 text-ink/85 hover:text-ink dark:text-white/85 dark:hover:text-white ${focusRing}`}
+                    className={`-m-3 p-3 text-ink/85 hover:text-ink ${focusRing}`}
                   >
                     <X size={20} strokeWidth={1.5} />
                   </button>
@@ -75,7 +75,7 @@ export function MobileNav({
                       <Link
                         href={link.href}
                         onClick={() => setOpen(false)}
-                        className={`block py-3 text-sm uppercase tracking-luxury text-ink dark:text-white ${focusRing}`}
+                        className={`block py-3 text-sm uppercase tracking-luxury text-ink ${focusRing}`}
                       >
                         {link.label}
                       </Link>
@@ -83,7 +83,7 @@ export function MobileNav({
                   ))}
                 </ul>
                 {social.length > 0 ? (
-                  <div className="mt-4 flex items-center gap-5 border-t border-hairline px-6 pt-5 dark:border-white/10">
+                  <div className="mt-4 flex items-center gap-5 border-t border-hairline px-6 pt-5">
                     {social.map(({ label, href, path }) => (
                       <a
                         key={label}
@@ -91,7 +91,7 @@ export function MobileNav({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className={`text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white ${focusRing}`}
+                        className={`text-ink-muted transition-colors hover:text-ink ${focusRing}`}
                       >
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-[18px]">
                           <path d={path} />

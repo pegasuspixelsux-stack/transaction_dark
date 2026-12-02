@@ -4,6 +4,7 @@ import { getPublicProperties } from "@/lib/server/public-properties";
 import { PropertySlideshow } from "@/components/PropertySlideshow";
 import { PropertyInquiryActions } from "@/components/PropertyInquiryActions";
 import { AgentCard } from "@/components/AgentCard";
+import { TopFade } from "@/components/TopFade";
 import { HeroReveal } from "@/components/HeroReveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AGenteConcierge } from "@/components/AGenteConcierge";
@@ -93,6 +94,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         ) : (
           <section className="relative flex h-[max(50dvh,calc(100dvh-var(--nav-mid)-10rem))] w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
             Fotos próximamente
+            <TopFade />
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-4 z-10 md:bottom-8">
               <div className="mx-auto w-full max-w-[calc(1000px+4rem)] px-6 normal-case tracking-normal md:px-8">{heroOverlay}</div>
@@ -101,29 +103,29 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* Property Info Section */}
-        <HeroReveal className="relative z-20 mx-auto -mt-4 w-full max-w-[calc(1000px+4rem)] rounded-t-[2rem] bg-surface px-6 pb-24 pt-8 dark:bg-zinc-950 sm:pb-32 md:mt-0 md:rounded-none md:bg-transparent md:px-8 md:pt-32 md:dark:bg-transparent">
+        <HeroReveal className="relative z-20 mx-auto -mt-4 w-full max-w-[calc(1000px+4rem)] rounded-t-[2rem] bg-surface px-6 pb-24 pt-8 sm:pb-32 md:mt-0 md:rounded-none md:bg-transparent md:px-8 md:pt-32">
           {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
           <header className="mb-12 md:hidden">
-            <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/90">{place}</p>
-            <h1 className="mt-2 font-display text-3xl font-normal tracking-tight text-ink dark:text-white">
+            <p className="text-xs uppercase tracking-luxury text-ink-muted">{place}</p>
+            <h1 className="mt-2 font-display text-3xl font-normal tracking-tight text-ink">
               {property.title}
             </h1>
           </header>
 
           {/* Description Section */}
           <div className="mb-24">
-            <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink dark:text-white/90">
+            <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink">
               {specs.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-2">
-                  <Icon className="size-4 text-blue-800 dark:text-blue-100" aria-hidden />
+                  <Icon className="size-4 text-blue-800" aria-hidden />
                   {text}
                 </li>
               ))}
             </ul>
-            <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/90">
+            <p className="text-xs uppercase tracking-luxury text-ink-muted">
               Descripción
             </p>
-            <p className="mt-6 text-base leading-relaxed text-ink-muted dark:text-white/90">
+            <p className="mt-6 text-base leading-relaxed text-ink-muted">
               {description}
             </p>
           </div>
@@ -131,32 +133,32 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
           {/* Features & Amenities */}
           <div className="mb-24 grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+              <h2 className="font-display text-2xl font-normal tracking-tight text-ink sm:text-3xl">
                 Características
               </h2>
               <ul className="mt-6 space-y-3">
                 {features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-3 text-base text-ink-muted dark:text-white/90"
+                    className="flex items-start gap-3 text-base text-ink-muted"
                   >
-                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
+                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+              <h2 className="font-display text-2xl font-normal tracking-tight text-ink sm:text-3xl">
                 Amenities
               </h2>
               <ul className="mt-6 space-y-3">
                 {amenities.map((amenity) => (
                   <li
                     key={amenity}
-                    className="flex items-start gap-3 text-base text-ink-muted dark:text-white/90"
+                    className="flex items-start gap-3 text-base text-ink-muted"
                   >
-                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
+                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 flex-shrink-0" />
                     {amenity}
                   </li>
                 ))}
@@ -166,11 +168,11 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
 
           {/* Location */}
           <div className="mb-24">
-            <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+            <h2 className="font-display text-2xl font-normal tracking-tight text-ink sm:text-3xl">
               Ubicación
             </h2>
-            <p className="mt-4 flex items-start gap-3 text-base text-ink-muted dark:text-white/90">
-              <MapPin className="mt-1 size-5 shrink-0 text-blue-800 dark:text-blue-100" aria-hidden />
+            <p className="mt-4 flex items-start gap-3 text-base text-ink-muted">
+              <MapPin className="mt-1 size-5 shrink-0 text-blue-800" aria-hidden />
               <span>{property.zone}, Maldonado</span>
             </p>
             <iframe
@@ -178,38 +180,38 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
               src={`https://maps.google.com/maps?q=${center.lat},${center.lng}&z=13&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="mt-6 aspect-[4/3] w-full border border-hairline sm:aspect-video dark:border-white/10"
+              className="mt-6 aspect-[4/3] w-full border border-hairline sm:aspect-video"
             />
-            <p className="mt-2 text-xs text-ink-muted dark:text-white/80">
+            <p className="mt-2 text-xs text-ink-muted">
               Ubicación aproximada de la zona.
             </p>
           </div>
 
           {/* Contact Section */}
-          <div className="border-t border-hairline pt-24 dark:border-white/10">
-            <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+          <div className="border-t border-hairline pt-24">
+            <h2 className="font-display text-2xl font-normal tracking-tight text-ink sm:text-3xl">
               Costos e información de contacto
             </h2>
-            <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-base dark:divide-white/10 dark:border-white/10">
+            <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-base">
               <div className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="text-ink-muted dark:text-white/90">Precio</dt>
-                <dd className="font-display text-2xl text-ink dark:text-white">{property.priceText || `US$ ${property.price.toLocaleString("es-UY")}`}</dd>
+                <dt className="text-ink-muted">Precio</dt>
+                <dd className="font-display text-2xl text-ink">{property.priceText || `US$ ${property.price.toLocaleString("es-UY")}`}</dd>
               </div>
               {property.commonExpenses !== undefined ? (
                 <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-ink-muted dark:text-white/90">Gastos comunes (mensual)</dt>
-                  <dd className="text-ink dark:text-white">US$ {property.commonExpenses.toLocaleString("es-UY")}</dd>
+                  <dt className="text-ink-muted">Gastos comunes (mensual)</dt>
+                  <dd className="text-ink">US$ {property.commonExpenses.toLocaleString("es-UY")}</dd>
                 </div>
               ) : null}
               {property.annualTaxes !== undefined ? (
                 <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-ink-muted dark:text-white/90">Impuestos (anual)</dt>
-                  <dd className="text-ink dark:text-white">US$ {property.annualTaxes.toLocaleString("es-UY")}</dd>
+                  <dt className="text-ink-muted">Impuestos (anual)</dt>
+                  <dd className="text-ink">US$ {property.annualTaxes.toLocaleString("es-UY")}</dd>
                 </div>
               ) : null}
             </dl>
             {property.commonExpenses === undefined && property.annualTaxes === undefined ? (
-              <p className="mt-4 text-sm text-ink-muted dark:text-white/90">
+              <p className="mt-4 text-sm text-ink-muted">
                 Consultá por gastos comunes e impuestos con un asesor.
               </p>
             ) : null}

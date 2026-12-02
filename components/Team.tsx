@@ -49,32 +49,32 @@ export function Team() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-8">
           {SERVICES.map((service) => (
-            <div key={service.title} className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10 dark:bg-white/5 dark:shadow-none">
-              <div className="text-blue-800 dark:text-blue-100">
+            <div key={service.title} className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10">
+              <div className="text-blue-800">
                 {service.icon}
               </div>
               <div>
                 <h3 className="font-display text-lg font-normal tracking-tight">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/90">
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   {service.description}
                 </p>
               </div>
             </div>
           ))}
-          <div className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10 dark:bg-white/5 dark:shadow-none sm:col-span-2">
-            <div className="text-blue-800 dark:text-blue-100">
+          <div className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10 sm:col-span-2">
+            <div className="text-blue-800">
               <Scale size={24} />
             </div>
             <div>
               <h3 className="font-display text-lg font-normal tracking-tight">
                 Asesoramiento profesional
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/90">
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 Contamos con asesoramiento de profesionales especializados para acompañar las distintas etapas de cada operación.
               </p>
-              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-ink dark:text-white/90">
+              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-ink">
                 {LEGAL_ADVISORS.map((role) => (
                   <li key={role}>{role}</li>
                 ))}

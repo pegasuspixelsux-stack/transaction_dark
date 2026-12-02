@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { SOCIAL } from "@/components/social-icons";
 import { getPublicZones, getSiteConfig, telHref } from "@/lib/server/public-config";
 import { brandLogos } from "@/lib/site-config";
@@ -32,26 +31,25 @@ export async function SiteFooter() {
     },
   ];
   return (
-    <footer className="border-t border-hairline dark:border-white/10 dark:bg-zinc-950">
-      <div className="container-page py-16 dark:text-white">
+    <footer className="border-t border-hairline">
+      <div className="container-page py-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-xs">
             <div className="flex items-center gap-3">
               {logos.light ? (
                 <>
-                  <Image src={logos.light} alt="" width={160} height={40} className="h-10 w-auto max-w-40 object-contain dark:hidden" />
-                  <Image src={logos.dark} alt="" width={160} height={40} className="hidden h-10 w-auto max-w-40 object-contain dark:block" />
+                  <Image src={logos.light} alt="" width={160} height={40} className="h-10 w-auto max-w-40 object-contain" />
                 </>
               ) : (
-                <div className="flex size-8 items-center justify-center rounded-full border-[1.5px] border-blue-800 dark:border-sky-600 text-xs font-bold text-blue-800 dark:text-sky-600">
+                <div className="flex size-8 items-center justify-center rounded-full border-[1.5px] border-blue-800 text-xs font-bold text-blue-800">
                   T
                 </div>
               )}
-              <span className="text-xl uppercase tracking-wordmark text-ink dark:text-white">
+              <span className="text-xl uppercase tracking-wordmark text-ink">
                 {config.agency.name}
               </span>
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-ink-muted dark:text-white/90">
+            <p className="mt-5 text-sm leading-relaxed text-ink-muted">
               {config.agency.tagline} Asesoramiento privado para compradores y
               vendedores.
             </p>
@@ -61,7 +59,7 @@ export async function SiteFooter() {
                   key={label}
                   href={config.social[key] || "#"}
                   aria-label={label}
-                  className="text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink dark:focus-visible:outline-white"
+                  className="text-ink-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-[18px]">
                     <path d={path} />
@@ -76,12 +74,12 @@ export async function SiteFooter() {
                 {column.href ? (
                   <a
                     href={column.href}
-                    className="text-xs uppercase tracking-luxury text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white"
+                    className="text-xs uppercase tracking-luxury text-ink-muted transition-colors hover:text-ink"
                   >
                     {column.heading}
                   </a>
                 ) : (
-                  <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/90">
+                  <p className="text-xs uppercase tracking-luxury text-ink-muted">
                     {column.heading}
                   </p>
                 )}
@@ -90,7 +88,7 @@ export async function SiteFooter() {
                     <li key={item}>
                       <a
                         href={column.hrefs?.[i] ?? "#"}
-                        className="text-sm text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink dark:focus-visible:outline-white"
+                        className="text-sm text-ink-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
                       >
                         {item}
                       </a>
@@ -101,28 +99,27 @@ export async function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-16 border-t border-hairline pt-8 dark:border-white/10">
+        <div className="mt-16 border-t border-hairline pt-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-ink-muted dark:text-white/90">
+            <p className="text-xs text-ink-muted">
               © 2026 {config.agency.name}. {city}, {config.address.country}.
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <ThemeToggle />
               <a
                 href="/login"
-                className="text-xs text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white"
+                className="text-xs text-ink-muted transition-colors hover:text-ink"
               >
                 Admin
               </a>
               <a
                 href="/privacy"
-                className="text-xs text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white"
+                className="text-xs text-ink-muted transition-colors hover:text-ink"
               >
                 Privacy
               </a>
               <a
                 href="/terms"
-                className="text-xs text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white"
+                className="text-xs text-ink-muted transition-colors hover:text-ink"
               >
                 Terms
               </a>

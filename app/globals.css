@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* `dark:` utilities follow the html.dark class (set by the footer theme switch), not the OS setting. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* `@theme inline` so `--font-sans` / `--font-display` resolve the Montserrat and
    Playfair Display variables that next/font sets on <html>. */
 @theme inline {
@@ -59,128 +56,6 @@ html {
   overscroll-behavior-y: none;
 }
 
-html.dark {
-  color-scheme: dark;
-  background-color: #0a1a2e !important;
-  color: #fafafa !important;
-}
-
-html.dark body {
-  background-color: #0a1a2e !important;
-  color: #fafafa !important;
-}
-
-html.dark body * {
-  color: #fafafa !important;
-}
-
-html.dark section {
-  background-color: #0a1a2e !important;
-  color: #fafafa !important;
-}
-
-html.dark header {
-  background-color: rgba(10, 26, 46, 0.85) !important;
-  color: #fafafa !important;
-}
-
-html.dark footer {
-  background-color: #0a1a2e !important;
-  color: #fafafa !important;
-}
-
-html.dark a {
-  color: #e0e0e0 !important;
-}
-
-html.dark button {
-  color: #fafafa !important;
-  border-color: #666666 !important;
-}
-
-html.dark input,
-html.dark textarea,
-html.dark select {
-  background-color: #0f172a !important;
-  color: #fafafa !important;
-  border-color: #dbeafe !important;
-}
-
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: rgba(250, 250, 250, 0.5) !important;
-}
-
-html.dark option {
-  background-color: #0f172a !important;
-  color: #fafafa !important;
-}
-
-html.dark details > div {
-  background-color: #f7fafb !important;
-  color: #10262e !important;
-}
-
-html.dark details > div * {
-  color: #10262e !important;
-}
-
-html.dark details > div input,
-html.dark details > div textarea,
-html.dark details > div select {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border-color: #cccccc !important;
-}
-
-html.dark details > div select option {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.dark details > div,
-html.dark details > div dt,
-html.dark details > div label,
-html.dark details > div [class*="uppercase"] {
-  color: #000000 !important;
-}
-
-html.dark section {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-}
-
-html.dark [class*="border"] {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-}
-
-html.dark img {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-}
-
-html.dark dt,
-html.dark [class*="uppercase"],
-html.dark .tracking-luxury {
-  color: #dbeafe !important;
-}
-
-html.dark button {
-  color: #dbeafe !important;
-  border-color: #dbeafe !important;
-}
-
-html.dark svg {
-  stroke: #dbeafe !important;
-  fill: #dbeafe !important;
-  color: #dbeafe !important;
-}
-
-html.dark [class*="lucide"],
-html.dark svg[viewBox] {
-  stroke: #dbeafe !important;
-  fill: none !important;
-  color: #dbeafe !important;
-}
-
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--color-hairline) var(--color-surface);
@@ -227,14 +102,6 @@ body {
   background: #cbd5e1;
 }
 
-/* Hero watermark stays white at the wrapper's opacity — keep the dark-mode
-   blanket colour/border rules above from tinting it. Must stay last. */
-html.dark [data-watermark],
-html.dark [data-watermark] * {
-  color: #ffffff !important;
-  border-color: #ffffff !important;
-}
-
 @keyframes navSlide {
   from {
     transform: translateX(100%);
@@ -242,13 +109,6 @@ html.dark [data-watermark] * {
   to {
     transform: translateX(0);
   }
-}
-
-/* `dark:` utilities follow the OS setting, not the html.dark toggle, so the
-   mobile drawer needs an explicit rule to match the dark page background. */
-html.dark [data-mobile-nav] {
-  background-color: #0a1a2e !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
 /* Headings: left-aligned, with lines balanced to similar widths instead of a

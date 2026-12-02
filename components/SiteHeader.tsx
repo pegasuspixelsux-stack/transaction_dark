@@ -17,7 +17,7 @@ const NAV_LINKS: { label: string; href: string }[] = [
 ];
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink dark:focus-visible:outline-white";
+  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink ";
 
 export async function SiteHeader() {
   const config = await getSiteConfig();
@@ -28,7 +28,7 @@ export async function SiteHeader() {
     <header
       id="site-header"
       data-scrolled="false"
-      className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-[background-color,backdrop-filter,border-color] duration-300 data-[scrolled=true]:border-hairline data-[scrolled=true]:bg-white/80 data-[scrolled=true]:backdrop-blur-xl dark:text-white dark:data-[scrolled=true]:border-white/10 dark:data-[scrolled=true]:bg-zinc-950/80"
+      className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-[background-color,backdrop-filter,border-color] duration-300 data-[scrolled=true]:border-hairline data-[scrolled=true]:bg-white/80 data-[scrolled=true]:backdrop-blur-xl"
     >
       <HeaderScrollState />
       <nav className="container-page flex items-center justify-between pb-5 pt-[calc(1.25rem+env(safe-area-inset-top))]">
@@ -39,15 +39,14 @@ export async function SiteHeader() {
         >
           {logos.light ? (
             <>
-              <Image src={logos.light} alt="" width={112} height={28} className="h-7 w-auto max-w-28 object-contain dark:hidden" />
-              <Image src={logos.dark} alt="" width={112} height={28} className="hidden h-7 w-auto max-w-28 object-contain dark:block" />
+              <Image src={logos.light} alt="" width={112} height={28} className="h-7 w-auto max-w-28 object-contain" />
             </>
           ) : (
-            <div className="flex size-4 items-center justify-center rounded-full border border-blue-800 dark:border-sky-600 text-[8px] font-bold text-blue-800 dark:text-sky-600">
+            <div className="flex size-4 items-center justify-center rounded-full border border-blue-800 text-[8px] font-bold text-blue-800">
               T
             </div>
           )}
-          <span className="text-sm font-medium uppercase tracking-wordmark text-ink dark:text-white">
+          <span className="text-sm font-medium uppercase tracking-wordmark text-ink">
             {config.agency.name}
           </span>
         </Link>
@@ -57,7 +56,7 @@ export async function SiteHeader() {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className={`text-xs font-medium uppercase tracking-luxury text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
+                className={`text-xs font-medium uppercase tracking-luxury text-ink transition-colors hover:text-ink/70 ${focusRing}`}
               >
                 {link.label}
               </Link>
@@ -71,14 +70,14 @@ export async function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ubicación"
-            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
+            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 ${focusRing}`}
           >
             <MapPin size={20} strokeWidth={2} />
           </a>
           <a
             href={telHref(config.contact.phones[0])}
             aria-label="Llamar"
-            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 dark:text-white dark:hover:text-white/75 ${focusRing}`}
+            className={`-m-3 p-3 font-medium text-ink transition-colors hover:text-ink/70 ${focusRing}`}
           >
             <Phone size={20} strokeWidth={2} />
           </a>

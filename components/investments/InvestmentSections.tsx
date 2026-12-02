@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const card =
-  "rounded-xl border border-hairline bg-surface-raised/60 backdrop-blur-md transition-[border-color,box-shadow] duration-200 hover:border-ink/30 hover:shadow-[0_0_32px_-4px_rgba(30,64,175,0.35)] dark:border-white/10 dark:bg-neutral-900/40 dark:hover:border-white/20 dark:hover:shadow-[0_0_32px_-4px_rgba(219,234,254,0.28)]";
+  "rounded-xl border border-hairline bg-surface-raised/60 backdrop-blur-md transition-[border-color,box-shadow] duration-200 hover:border-ink/30 hover:shadow-[0_0_32px_-4px_rgba(30,64,175,0.35)] ";
 
 const TRANSACTIONS: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -194,14 +194,14 @@ function SectionHeader({
   const heading = (
     <>
       <Item>
-        <span className="inline-block rounded-full border border-hairline px-4 py-1.5 text-xs uppercase tracking-luxury text-ink-muted dark:border-white/10 dark:bg-white/5 dark:text-neutral-400">
+        <span className="inline-block rounded-full border border-hairline px-4 py-1.5 text-xs uppercase tracking-luxury text-ink-muted">
           {tag}
         </span>
       </Item>
       <Item>
         <h2
           id={id}
-          className="mt-6 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl lg:text-5xl dark:text-white"
+          className="mt-6 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl lg:text-5xl"
         >
           {title}
         </h2>
@@ -211,12 +211,12 @@ function SectionHeader({
   const support = (
     <>
       <Item>
-        <p className="font-display text-lg italic leading-relaxed text-ink sm:text-xl dark:text-white/90">
+        <p className="font-display text-lg italic leading-relaxed text-ink sm:text-xl">
           {lead}
         </p>
       </Item>
       <Item>
-        <p className="mt-5 max-w-prose text-base font-light leading-relaxed text-ink-muted dark:text-neutral-400">
+        <p className="mt-5 max-w-prose text-base font-light leading-relaxed text-ink-muted">
           {body}
         </p>
       </Item>
@@ -243,7 +243,7 @@ export function StrategicTransactions() {
     <section
       id="transacciones"
       aria-labelledby="transacciones-title"
-      className="scroll-mt-24 bg-surface dark:bg-neutral-950"
+      className="scroll-mt-24 bg-surface"
     >
       <div className="container-page py-24 sm:py-32">
         <SectionHeader
@@ -257,11 +257,11 @@ export function StrategicTransactions() {
         <Reveal className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
           {TRANSACTIONS.map(({ icon: Icon, title, description }) => (
             <Item key={title} className={`${card} p-6 sm:p-8`}>
-              <Icon className="size-6 text-blue-800 dark:text-neutral-300" strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-5 font-display text-xl font-normal tracking-tight text-ink dark:text-white">
+              <Icon className="size-6 text-blue-800" strokeWidth={1.5} aria-hidden />
+              <h3 className="mt-5 font-display text-xl font-normal tracking-tight text-ink">
                 {title}
               </h3>
-              <p className="mt-3 text-sm font-light leading-relaxed text-ink-muted dark:text-neutral-400">
+              <p className="mt-3 text-sm font-light leading-relaxed text-ink-muted">
                 {description}
               </p>
             </Item>
@@ -277,7 +277,7 @@ export function InternationalInvestment() {
     <section
       id="inversores-internacionales"
       aria-labelledby="internacional-title"
-      className="scroll-mt-24 border-y border-hairline bg-surface-raised dark:border-white/10 dark:bg-neutral-900"
+      className="scroll-mt-24 border-y border-hairline bg-surface-raised"
     >
       <div className="container-page py-24 sm:py-32">
         <SectionHeader
@@ -293,23 +293,23 @@ export function InternationalInvestment() {
           {SERVICES.map(({ icon: Icon, title, items }, i) => (
             <Item key={title} className={`${card} flex flex-col p-6 sm:p-8`}>
               <div className="flex items-center justify-between">
-                <Icon className="size-6 text-blue-800 dark:text-neutral-300" strokeWidth={1.5} aria-hidden />
-                <span className="text-xs tracking-luxury text-ink-muted dark:text-neutral-500" aria-hidden>
+                <Icon className="size-6 text-blue-800" strokeWidth={1.5} aria-hidden />
+                <span className="text-xs tracking-luxury text-ink-muted" aria-hidden>
                   0{i + 1}
                 </span>
               </div>
-              <h3 className="mt-5 font-display text-xl font-normal tracking-tight text-ink dark:text-white">
+              <h3 className="mt-5 font-display text-xl font-normal tracking-tight text-ink">
                 {title}
               </h3>
-              <ul className="mt-6 flex flex-col gap-5 border-t border-hairline pt-6 dark:border-white/10">
+              <ul className="mt-6 flex flex-col gap-5 border-t border-hairline pt-6">
                 {items.map(({ label, text }) => (
                   <li key={label} className="flex gap-3">
                     <span
                       aria-hidden
-                      className="mt-2 size-1 shrink-0 rounded-full bg-blue-800 dark:bg-neutral-400"
+                      className="mt-2 size-1 shrink-0 rounded-full bg-blue-800"
                     />
-                    <p className="text-sm font-light leading-relaxed text-ink-muted dark:text-neutral-400">
-                      <span className="font-normal text-ink dark:text-white">{label}:</span> {text}
+                    <p className="text-sm font-light leading-relaxed text-ink-muted">
+                      <span className="font-normal text-ink">{label}:</span> {text}
                     </p>
                   </li>
                 ))}
@@ -321,9 +321,9 @@ export function InternationalInvestment() {
         <Reveal className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
             <Item key={title} className={`${card} p-6`}>
-              <Icon className="size-5 text-blue-800 dark:text-neutral-300" strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-4 text-sm uppercase tracking-luxury text-ink dark:text-white">{title}</h3>
-              <p className="mt-2 text-sm font-light leading-relaxed text-ink-muted dark:text-neutral-400">
+              <Icon className="size-5 text-blue-800" strokeWidth={1.5} aria-hidden />
+              <h3 className="mt-4 text-sm uppercase tracking-luxury text-ink">{title}</h3>
+              <p className="mt-2 text-sm font-light leading-relaxed text-ink-muted">
                 {text}
               </p>
             </Item>
