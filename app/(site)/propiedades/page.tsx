@@ -86,7 +86,7 @@ export default async function PropiedadesPage({
 
           {results.length > 0 ? (
             <>
-              <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {paginatedResults.map((property) => (
                   <PropertyCard key={property.id} property={property} featured />
                 ))}
