@@ -45,7 +45,7 @@ export async function FeaturedProperties() {
       <div className="mt-7 px-3 sm:mt-14 sm:px-0 flex justify-end">
         <Link
           href="/propiedades"
-          className="text-xs uppercase tracking-luxury text-ink-muted transition-colors hover:text-ink dark:text-white/75 dark:hover:text-white"
+          className="text-xs uppercase tracking-luxury text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white"
         >
           Ver todo el inventario
         </Link>

@@ -14,7 +14,7 @@ export function InvestmentsIntro() {
           <h2 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">
             Invertir en la costa de Uruguay
           </h2>
-          <p className="mt-6 max-w-prose text-base leading-relaxed text-ink-muted dark:text-white/75">
+          <p className="mt-6 max-w-prose text-base leading-relaxed text-ink-muted dark:text-white/90">
             Acompañamos a inversores individuales e institucionales en la compra y venta de
             activos inmobiliarios, con análisis de rendimiento, gestión de la propiedad y
             asesoramiento legal y fiscal en cada etapa.

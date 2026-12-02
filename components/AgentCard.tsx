@@ -74,13 +74,13 @@ export function AgentCard({
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">Agente de ventas</p>
+          <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/90">Agente de ventas</p>
           <p className="mt-1 truncate font-display text-xl text-ink dark:text-white">{name}</p>
           {phone ? (
             <a
               href={telHref(phone)}
               onClick={() => record("call")}
-              className="mt-0.5 inline-block text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink dark:text-white/75 dark:hover:text-white"
+              className="mt-0.5 inline-block text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink dark:text-white/90 dark:hover:text-white"
             >
               {phone}
             </a>

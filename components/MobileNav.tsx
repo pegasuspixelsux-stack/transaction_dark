@@ -91,7 +91,7 @@ export function MobileNav({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className={`text-ink-muted transition-colors hover:text-ink dark:text-white/75 dark:hover:text-white ${focusRing}`}
+                        className={`text-ink-muted transition-colors hover:text-ink dark:text-white/90 dark:hover:text-white ${focusRing}`}
                       >
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-[18px]">
                           <path d={path} />

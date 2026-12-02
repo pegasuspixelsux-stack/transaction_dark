@@ -57,7 +57,7 @@ export function Team() {
                 <h3 className="font-display text-lg font-normal tracking-tight">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/75">
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/90">
                   {service.description}
                 </p>
               </div>
@@ -71,7 +71,7 @@ export function Team() {
               <h3 className="font-display text-lg font-normal tracking-tight">
                 Asesoramiento profesional
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/75">
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-white/90">
                 Contamos con asesoramiento de profesionales especializados para acompañar las distintas etapas de cada operación.
               </p>
               <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-ink dark:text-white/90">

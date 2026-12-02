@@ -110,7 +110,7 @@ export default async function PropiedadesPage({
                       className={`px-3 py-2 text-xs uppercase tracking-luxury transition-colors ${
                         p === page
                           ? "border border-hairline bg-surface-raised dark:border-white/10 dark:bg-zinc-900"
-                          : "text-ink-muted hover:text-ink dark:text-white/75 dark:hover:text-white"
+                          : "text-ink-muted hover:text-ink dark:text-white/90 dark:hover:text-white"
                       }`}
                     >
                       {p}

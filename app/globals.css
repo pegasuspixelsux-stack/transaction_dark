@@ -10,7 +10,7 @@
   --color-surface: #ffffff; /* main background, listing cards */
   --color-surface-raised: #f1f5f9; /* ice blue-gray: alternating sections, inputs */
   --color-ink: #0f172a; /* midnight ink: headings and body */
-  --color-ink-muted: #64748b; /* cool driftwood gray: metadata */
+  --color-ink-muted: #475569; /* slate: body copy and metadata */
   --color-hairline: #e2e8f0; /* silver mist: card borders, dividers */
   --color-mist: #bae6fd; /* sea glass tint: hero scrim only */
   --color-brand: #1d4ed8; /* horizon cobalt: logo, primary actions, key links */
