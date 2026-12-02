@@ -26,7 +26,7 @@ export function MobileBottomNav() {
       aria-label="Navegación principal"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] transform-gpu will-change-transform px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
     >
-      <ul className="pointer-events-auto mx-auto grid max-w-md auto-cols-fr grid-flow-col gap-1 rounded-full border border-hairline bg-surface/85 p-1.5 shadow-lg shadow-slate-900/15 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/85">
+      <ul className="pointer-events-auto mx-auto grid max-w-md auto-cols-fr grid-flow-col gap-1 rounded-full border border-hairline bg-surface-raised/90 p-1.5 shadow-lg shadow-slate-900/15 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/85">
         {ITEMS.map(({ label, href, icon: Icon, match }) => {
           const active = match(pathname);
           return (
@@ -38,7 +38,7 @@ export function MobileBottomNav() {
                   itemClass,
                   active
                     ? "bg-brand text-white"
-                    : "text-ink-muted hover:bg-surface-raised hover:text-ink active:bg-surface-raised",
+                    : "text-ink-muted hover:bg-hairline hover:text-ink active:bg-hairline",
                 )}
               >
                 <Icon className="size-5" strokeWidth={1.5} aria-hidden />
