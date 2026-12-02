@@ -29,7 +29,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
   const tag = current ? zonePlace(current.zone, current.city) : "";
 
   return (
-    <section className="relative flex h-[115lvh] sm:h-lvh sm:min-h-dvh w-full flex-col overflow-hidden bg-surface">
+    <section className="relative flex h-[115dvh] sm:h-lvh sm:min-h-dvh w-full flex-col overflow-hidden bg-surface">
       {HERO_PROPERTIES.length > 0 ? (
         <HeroSlideshow properties={HERO_PROPERTIES} active={activeSlide} />
       ) : null}
@@ -50,7 +50,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
       {/* Mobile: dark scrim behind the property text. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-[calc(15lvh+var(--nav-mid)+26rem)] bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0,rgba(0,0,0,0.6)_calc(15lvh_+_var(--nav-mid)),rgba(0,0,0,0.35)_calc(15lvh_+_var(--nav-mid)_+_13rem),transparent_100%)] md:hidden"
+        className="absolute inset-x-0 bottom-0 h-[calc(15dvh+var(--nav-mid)+26rem)] bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0,rgba(0,0,0,0.6)_calc(15dvh_+_var(--nav-mid)),rgba(0,0,0,0.35)_calc(15dvh_+_var(--nav-mid)_+_13rem),transparent_100%)] md:hidden"
       />
 
       {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
@@ -75,7 +75,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
 
       {/* Property info lower left corner. */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 text-white">
-        <div className="container-page !px-6 pb-[calc(15lvh+var(--nav-mid)+3.5rem)] pt-4 sm:pb-8">
+        <div className="container-page !px-6 pb-[calc(15dvh+var(--nav-mid)+3.5rem)] pt-4 sm:pb-8">
           {current ? (
             <div key={current.id}>
               <p className={`mb-2 text-xl md:hidden ${textShadow}`}>{displayPrice(current)}</p>
@@ -101,7 +101,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
       </div>
 
       {/* Dots navigation lower right corner. */}
-      <div className="absolute bottom-0 right-0 z-10 flex gap-2 p-6 pb-[calc(15lvh+var(--nav-mid)+3.5rem)] sm:pb-6">
+      <div className="absolute bottom-0 right-0 z-10 flex gap-2 p-6 pb-[calc(15dvh+var(--nav-mid)+3.5rem)] sm:pb-6">
         {HERO_PROPERTIES.map((_, index) => (
           <button
             key={index}
