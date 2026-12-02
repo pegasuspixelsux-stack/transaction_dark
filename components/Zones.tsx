@@ -20,7 +20,7 @@ export async function Zones() {
   const homeZones = zones.filter((z) => z.showOnHome).slice(0, MAX_HOME_ZONES);
   if (homeZones.length === 0) return null;
   return (
-    <section id="zonas" className="scroll-mt-24 border-y border-hairline bg-surface">
+    <section id="zonas" className="relative z-40 -mt-8 scroll-mt-24 rounded-t-[2rem] border-b border-hairline bg-surface sm:mt-0 sm:rounded-none sm:border-y">
       <div className="container-page py-12 sm:py-32">
         <p className="px-3 text-xs uppercase tracking-luxury text-ink-muted sm:px-0">Nuestra costa</p>
         <h2 className="mt-3 px-3 sm:px-0 font-display text-3xl font-normal tracking-tight sm:text-4xl">
