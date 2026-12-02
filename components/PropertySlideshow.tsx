@@ -57,7 +57,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
 
   return (
     <>
-    <section className="relative h-lvh w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
+    <section className="relative h-[80dvh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
       {/* Images */}
       {images.map((image, index) => (
         <div
