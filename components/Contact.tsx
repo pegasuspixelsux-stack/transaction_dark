@@ -8,7 +8,7 @@ const focusRing =
 export async function Contact() {
   const config = await getSiteConfig();
   return (
-    <section id="contacto" className="scroll-mt-24 border-t border-hairline bg-surface-raised dark:border-white/10 dark:bg-zinc-900">
+    <section id="contacto" className="relative z-[47] -mt-8 scroll-mt-[calc(5rem+env(safe-area-inset-top))] rounded-t-[2rem] border-hairline bg-surface-raised dark:border-white/10 dark:bg-zinc-900 sm:mt-0 sm:rounded-none sm:border-t">
       <div className="container-page py-12 sm:py-32">
         <div className="grid gap-6 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left — contact info */}
