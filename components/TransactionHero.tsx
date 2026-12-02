@@ -50,10 +50,16 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         className="absolute inset-x-0 top-0 h-[calc(10rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 via-50% to-transparent md:hidden"
       />
 
-      {/* Mobile: bottom fade rising to just above the property text. */}
+      {/* Mobile: dark scrim behind the property text. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-[calc(15dvh+15rem)] bg-gradient-to-t from-black/70 via-black/35 via-50% to-transparent md:hidden"
+        className="absolute inset-x-0 bottom-[10dvh] h-[calc(5dvh+15rem)] bg-gradient-to-t from-black/60 via-black/30 via-50% to-transparent md:hidden"
+      />
+
+      {/* Mobile: white fade under the text that melts into the Nosotros intro below. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-[calc(15dvh+1rem)] bg-gradient-to-t from-surface via-surface/70 via-45% to-transparent dark:from-zinc-950 dark:via-zinc-950/70 md:hidden"
       />
 
       {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
