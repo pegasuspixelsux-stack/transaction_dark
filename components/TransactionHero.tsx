@@ -50,6 +50,12 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         className="absolute inset-x-0 top-0 h-[calc(10rem+env(safe-area-inset-top))] bg-gradient-to-b from-white/85 via-white/35 via-50% to-transparent md:hidden"
       />
 
+      {/* Mobile: bottom fade rising to just above the property text. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-[calc(15dvh+15rem)] bg-gradient-to-t from-black/70 via-black/35 via-50% to-transparent md:hidden"
+      />
+
       {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
       <div
         aria-hidden
