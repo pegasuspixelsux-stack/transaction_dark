@@ -4,12 +4,18 @@ import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
+import { HERO_LOADED_EVENT, HERO_LOADED_FLAG } from "@/components/HeroReveal";
 
 interface PropertySlideshowProps {
   images: string[];
   title: string;
   /** Overlay content (tag, title, specs) rendered bottom-left inside the boxed container. */
   children?: ReactNode;
+}
+
+function announceLoaded() {
+  (window as unknown as Record<string, unknown>)[HERO_LOADED_FLAG] = true;
+  window.dispatchEvent(new Event(HERO_LOADED_EVENT));
 }
 
 export function PropertySlideshow({ images, title, children }: PropertySlideshowProps) {
@@ -51,7 +57,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
 
   return (
     <>
-    <section className="relative h-[60svh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
+    <section className="relative h-lvh w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
       {/* Images */}
       {images.map((image, index) => (
         <div
@@ -66,6 +72,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
             fill
             className="object-cover"
             priority={index === 0}
+            onLoad={index === 0 ? announceLoaded : undefined}
           />
         </div>
       ))}
@@ -100,7 +107,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
       </button>
 
       {/* Bottom-left overlay, aligned with the 1000px page grid */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 md:pointer-events-auto md:bottom-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 md:pointer-events-auto md:bottom-8">
         <div className="mx-auto flex w-full max-w-[calc(1000px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
           {/* Takes all the width left of the slide controls (the title truncates inside it). */}
           <div className="relative isolate min-w-0 flex-1">

@@ -4,6 +4,7 @@ import { getPublicProperties } from "@/lib/server/public-properties";
 import { PropertySlideshow } from "@/components/PropertySlideshow";
 import { PropertyInquiryActions } from "@/components/PropertyInquiryActions";
 import { AgentCard } from "@/components/AgentCard";
+import { HeroReveal } from "@/components/HeroReveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AGenteConcierge } from "@/components/AGenteConcierge";
 import { findZone, zonePlace } from "@/lib/zones";
@@ -90,7 +91,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
             {heroOverlay}
           </PropertySlideshow>
         ) : (
-          <section className="relative flex h-[60svh] w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
+          <section className="relative flex h-lvh w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
             Fotos próximamente
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-4 z-10 md:bottom-8">
@@ -100,7 +101,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* Property Info Section */}
-        <section className="mx-auto w-full max-w-[calc(1000px+4rem)] px-6 pb-24 pt-8 sm:pb-32 md:px-8 md:pt-32">
+        <HeroReveal className="relative z-20 mx-auto -mt-5 w-full max-w-[calc(1000px+4rem)] rounded-t-[2rem] bg-surface px-6 pb-24 pt-8 dark:bg-zinc-950 sm:pb-32 md:mt-0 md:rounded-none md:bg-transparent md:px-8 md:pt-32 md:dark:bg-transparent">
           {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
           <header className="mb-12 md:hidden">
             <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">{place}</p>
@@ -224,7 +225,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
               <PropertyInquiryActions propertyId={property.id} propertyTitle={property.title} />
             </AgentCard>
           </div>
-        </section>
+        </HeroReveal>
       </main>
 
       <SiteFooter />
