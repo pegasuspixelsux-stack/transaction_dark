@@ -53,7 +53,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
       {/* Mobile: dark scrim behind the property text. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-[calc(15lvh+var(--nav-mid))] h-[26rem] bg-gradient-to-t from-black/75 via-black/40 via-45% to-transparent md:hidden"
+        className="absolute inset-x-0 bottom-0 h-[calc(15lvh+var(--nav-mid)+26rem)] bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0,rgba(0,0,0,0.6)_calc(15lvh_+_var(--nav-mid)),rgba(0,0,0,0.35)_calc(15lvh_+_var(--nav-mid)_+_13rem),transparent_100%)] md:hidden"
       />
 
       {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
