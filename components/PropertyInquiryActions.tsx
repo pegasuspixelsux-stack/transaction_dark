@@ -18,7 +18,7 @@ const labelClass = "text-xs uppercase tracking-luxury text-ink-muted";
 const fieldClass =
   "min-h-11 border border-hairline bg-surface px-4 py-3 text-sm text-ink transition-colors duration-200 placeholder:text-ink-muted hover:border-ink/40 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ink disabled:opacity-60 dark:bg-white/5";
 const submitClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 border border-ink/30 px-8 text-xs uppercase tracking-luxury transition-colors duration-200 hover:bg-ink hover:text-surface active:bg-ink/90 active:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex min-h-11 items-center justify-center gap-2 border border-ink/30 px-8 text-xs uppercase tracking-luxury transition-colors duration-200 hover:bg-brand hover:text-surface active:bg-brand/90 active:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 /**
  * Email inquiry button for a property: opens a short form sent through the

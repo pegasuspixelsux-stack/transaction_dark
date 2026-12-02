@@ -44,6 +44,12 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
         className="absolute inset-0 bg-[radial-gradient(120%_95%_at_0%_100%,rgba(0,0,0,0.62),rgba(0,0,0,0.18)_38%,transparent_70%)]"
       />
 
+      {/* Desktop: darker black bottom that fades to fully transparent halfway up. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden bg-gradient-to-t from-black/45 via-black/15 via-20% to-transparent to-50% md:block"
+      />
+
       {/* Whole slide links to the active property's page. */}
       {current ? (
         <Link
@@ -60,23 +66,25 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
 
       {/* Property info lower left corner. */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 text-white">
-        <div className="container-page pb-8 pt-4">
+        <div className="container-page !px-6 pb-8 pt-4">
           {current ? (
-            <div key={current.id} className="md:max-w-[70%]">
+            <div key={current.id}>
               <p className={`text-xs uppercase tracking-luxury text-white/80 ${textShadow}`}>
                 Ref. {current.id} · {tag}
               </p>
-              <h3 className={`mt-2 font-display text-3xl font-normal tracking-tight sm:text-4xl ${textShadow}`}>
-                <Link
-                  href={`/propiedades/${current.id}`}
-                  className="pointer-events-auto focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  {current.title}
-                </Link>
-              </h3>
-              <p className={`mt-4 border-t border-white/25 pt-4 text-xl ${textShadow}`}>
-                {displayPrice(current)}
-              </p>
+              <div className="mt-2 md:flex md:items-baseline md:justify-between md:gap-8">
+                <h3 className={`font-display text-3xl font-normal tracking-tight sm:text-4xl md:max-w-[70%] ${textShadow}`}>
+                  <Link
+                    href={`/propiedades/${current.id}`}
+                    className="pointer-events-auto focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    {current.title}
+                  </Link>
+                </h3>
+                <p className={`hidden shrink-0 text-xl md:mr-[10%] md:block ${textShadow}`}>
+                  {displayPrice(current)}
+                </p>
+              </div>
             </div>
           ) : null}
         </div>

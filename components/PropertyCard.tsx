@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { zonePlace } from "@/lib/zones";
 import Image from "next/image";
-import { ArrowRight, Bath, Bed, ImageOff, Ruler } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, Bed, ImageOff, Ruler } from "lucide-react";
 import type { Property } from "@/types/property";
 import { displayPrice } from "@/lib/properties";
+import { cn } from "@/lib/utils";
 
 const textShadow = "[text-shadow:0_1px_6px_rgba(0,0,0,0.5)]";
 
@@ -30,7 +31,11 @@ export function PropertyCard({
     <Link
       href={`/propiedades/${id}`}
       aria-label={`${title}, ${displayPrice(property)}. Ver ficha completa`}
-      className="group relative block h-[520px] overflow-hidden border border-hairline bg-neutral-950 text-white transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:opacity-90"
+      className={cn(
+        "group relative block h-[520px] overflow-hidden border border-hairline bg-neutral-950 text-white transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:opacity-90",
+        // Featured on mobile: a 4:5 box (height follows the width) instead of the fixed 520px height.
+        featured && "rounded-xl max-sm:aspect-[4/5] max-sm:h-auto",
+      )}
     >
       {imageUrl ? (
         <Image
@@ -48,7 +53,12 @@ export function PropertyCard({
       )}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/50 to-transparent"
+        className={cn(
+          "absolute inset-0 bg-gradient-to-t",
+          featured
+            ? "from-neutral-950/90 via-neutral-950/40 via-20% to-transparent to-40%"
+            : "from-neutral-950/80 via-neutral-950/50 to-transparent",
+        )}
       />
 
       {!featured ? (
@@ -56,7 +66,19 @@ export function PropertyCard({
           <p className={textShadow}>{tag}</p>
           <p className={`shrink-0 ${textShadow}`}>Ref. {id}</p>
         </div>
-      ) : null}
+      ) : (
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-6 text-white">
+          <p className="rounded-full border border-white/20 bg-neutral-950/40 px-4 py-2 text-base backdrop-blur-md">
+            {displayPrice(property)}
+          </p>
+          <span
+            aria-hidden
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-neutral-950/40 backdrop-blur-md"
+          >
+            <ArrowUpRight className="size-5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+          </span>
+        </div>
+      )}
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6">
         <div>
@@ -79,7 +101,12 @@ export function PropertyCard({
           </ul>
         ) : null}
 
-        <div className="flex items-end justify-between gap-3 border-t border-white/25 pt-4">
+        <div
+          className={cn(
+            "flex items-end justify-between gap-3 border-t border-white/25 pt-4",
+            featured && "hidden",
+          )}
+        >
           <p className={`text-xl ${textShadow}`}>{displayPrice(property)}</p>
           <span
             aria-hidden

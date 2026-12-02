@@ -20,9 +20,9 @@ const LEGAL_ADVISORS = ["Escribano", "Contador", "Abogado", "Agrimensor"];
 export function Team() {
   return (
     <section className="bg-surface-raised">
-      <div className="container-page py-24 sm:py-32">
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+      <div className="container-page py-12 sm:py-32">
+      <div className="grid gap-6 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="px-3 sm:px-0">
           <p className="text-xs uppercase tracking-luxury text-ink-muted">Nosotros</p>
           <h2 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">
             Quiénes somos
@@ -47,9 +47,9 @@ export function Team() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-8">
           {SERVICES.map((service) => (
-            <div key={service.title} className="flex flex-col gap-4 border border-hairline p-6 dark:border-white/10">
+            <div key={service.title} className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10 dark:bg-white/5 dark:shadow-none">
               <div className="text-blue-800 dark:text-blue-100">
                 {service.icon}
               </div>
@@ -63,7 +63,7 @@ export function Team() {
               </div>
             </div>
           ))}
-          <div className="flex flex-col sm:col-span-2 gap-4 border border-hairline p-6 dark:border-white/10">
+          <div className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-lg shadow-slate-900/10 dark:bg-white/5 dark:shadow-none sm:col-span-2">
             <div className="text-blue-800 dark:text-blue-100">
               <Scale size={24} />
             </div>

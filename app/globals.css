@@ -6,12 +6,15 @@
 /* `@theme inline` so `--font-sans` / `--font-display` resolve the Montserrat and
    Playfair Display variables that next/font sets on <html>. */
 @theme inline {
-  --color-surface: #eaf4fb; /* coastal light blue */
-  --color-surface-raised: #d9ebf6;
-  --color-ink: #061a26;
-  --color-ink-muted: #1f3a49;
-  --color-hairline: #b6d3e5;
-  --color-mist: #a9cae0;
+  /* Cobalt & Sea Glass palette. */
+  --color-surface: #ffffff; /* main background, listing cards */
+  --color-surface-raised: #f1f5f9; /* ice blue-gray: alternating sections, inputs */
+  --color-ink: #0f172a; /* midnight ink: headings and body */
+  --color-ink-muted: #64748b; /* cool driftwood gray: metadata */
+  --color-hairline: #e2e8f0; /* silver mist: card borders, dividers */
+  --color-mist: #bae6fd; /* sea glass tint: hero scrim only */
+  --color-brand: #1d4ed8; /* horizon cobalt: logo, primary actions, key links */
+  --color-accent: #38bdf8; /* sea glass: icons, badges, progress */
   --font-sans: var(--font-montserrat);
   --font-display: var(--font-playfair);
   /* Extra breakpoints: `nav` shows inline header links, `wide` gives the footer its 4-column grid. */
@@ -32,7 +35,10 @@
   margin-inline: auto;
   width: 100%;
   max-width: 90rem; /* 1440px */
-  padding-inline: 1.5rem;
+  padding-inline: 0.75rem; /* half on mobile */
+  @media (min-width: 40rem) {
+    padding-inline: 1.5rem;
+  }
 }
 
 :root {
@@ -204,7 +210,7 @@ body {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b7c9d3;
+  background: #cbd5e1;
 }
 
 /* Hero watermark stays white at the wrapper's opacity — keep the dark-mode

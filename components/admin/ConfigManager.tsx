@@ -34,7 +34,7 @@ const UPLOAD_OPTIONS: Record<ImageField, UploadOptions> = {
 };
 
 const LOGO_SLOTS: { field: LogoField; title: string; bg: string; mutedText: string }[] = [
-  { field: "logoUrl", title: "Logo para fondo claro", bg: "bg-[#eaf4fb]", mutedText: "text-admin-muted" },
+  { field: "logoUrl", title: "Logo para fondo claro", bg: "bg-white", mutedText: "text-admin-muted" },
   { field: "logoDarkUrl", title: "Logo para fondo oscuro", bg: "bg-[#0a1a2e]", mutedText: "text-white/70" },
 ];
 

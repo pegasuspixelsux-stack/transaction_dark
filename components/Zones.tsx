@@ -21,16 +21,16 @@ export async function Zones() {
   if (homeZones.length === 0) return null;
   return (
     <section id="zonas" className="scroll-mt-24 border-y border-hairline bg-surface">
-      <div className="container-page py-24 sm:py-32">
-        <p className="text-xs uppercase tracking-luxury text-ink-muted">Nuestra costa</p>
-        <h2 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">
+      <div className="container-page py-12 sm:py-32">
+        <p className="px-3 text-xs uppercase tracking-luxury text-ink-muted sm:px-0">Nuestra costa</p>
+        <h2 className="mt-3 px-3 sm:px-0 font-display text-3xl font-normal tracking-tight sm:text-4xl">
           Dónde trabajamos
         </h2>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-ink-muted">
+        <p className="mt-4 max-w-md px-3 sm:px-0 text-base leading-relaxed text-ink-muted">
           Los enclaves donde se concentra la demanda. También asesoramos en el
           resto del litoral esteño y en la costa de Rocha.
         </p>
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:auto-rows-[240px] sm:grid-cols-6">
+        <div className="mt-7 grid grid-cols-1 gap-2 sm:mt-14 sm:gap-4 sm:auto-rows-[240px] sm:grid-cols-6">
           {homeZones.map((zone, i) => {
             const count = countByZone(properties, zone.name);
             return (
@@ -38,7 +38,7 @@ export async function Zones() {
                 key={zone.name}
                 href={`/propiedades?zona=${encodeURIComponent(zone.name)}`}
                 className={cn(
-                  "group relative min-h-[240px] overflow-hidden border border-hairline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-h-0",
+                  "group relative min-h-[240px] overflow-hidden rounded-xl border border-hairline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-h-0",
                   TILE_CLASSES[i],
                 )}
               >
