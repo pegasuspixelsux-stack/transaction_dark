@@ -107,7 +107,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
       </button>
 
       {/* Bottom-left overlay, aligned with the 1000px page grid */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 md:pointer-events-auto md:bottom-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-10 md:pointer-events-auto md:bottom-8">
         <div className="mx-auto flex w-full max-w-[calc(1000px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
           {/* Takes all the width left of the slide controls (the title truncates inside it). */}
           <div className="relative isolate min-w-0 flex-1">

@@ -101,7 +101,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* Property Info Section */}
-        <HeroReveal className="relative z-20 mx-auto -mt-5 w-full max-w-[calc(1000px+4rem)] rounded-t-[2rem] bg-surface px-6 pb-24 pt-8 dark:bg-zinc-950 sm:pb-32 md:mt-0 md:rounded-none md:bg-transparent md:px-8 md:pt-32 md:dark:bg-transparent">
+        <HeroReveal className="relative z-20 mx-auto -mt-4 w-full max-w-[calc(1000px+4rem)] rounded-t-[2rem] bg-surface px-6 pb-24 pt-8 dark:bg-zinc-950 sm:pb-32 md:mt-0 md:rounded-none md:bg-transparent md:px-8 md:pt-32 md:dark:bg-transparent">
           {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
           <header className="mb-12 md:hidden">
             <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">{place}</p>
