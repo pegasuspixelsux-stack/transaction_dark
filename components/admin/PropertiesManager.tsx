@@ -22,6 +22,7 @@ import {
   Spinner,
   inputClass,
 } from "./ui";
+import { TeraSyncButton } from "./TeraSyncButton";
 
 type View = "table" | "grid";
 
@@ -130,7 +131,8 @@ export function PropertiesManager() {
         title="Propiedades"
         actions={
           canWrite ? (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-start gap-3">
+              {can("config:manage") ? <TeraSyncButton /> : null}
               <Button onClick={() => setImporting(true)}>
                 <FileSpreadsheet className="size-4" aria-hidden /> Importar Excel
               </Button>

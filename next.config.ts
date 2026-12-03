@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
         hostname: "ik.imagekit.io",
         pathname: "/**",
       },
+      // Property photos served by the Tera CRM feed.
+      { protocol: "https", hostname: "ri.com.uy", pathname: "/**" },
+      { protocol: "https", hostname: "www.ri.com.uy", pathname: "/**" },
     ],
   },
 };

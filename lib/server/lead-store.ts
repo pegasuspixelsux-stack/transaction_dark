@@ -6,6 +6,8 @@
  * Older documents written by the previous client-side code are normalised on
  * read (no `stage` means a new lead).
  */
+import { after } from "next/server";
+import { forwardLeadToTera, shouldForwardLead } from "@/lib/server/tera-contact";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { adminDb } from "@/lib/server/firebase-admin";
@@ -115,6 +117,8 @@ export async function createLead(input: NewLead): Promise<Lead> {
   } else {
     await writeFileLeads([lead, ...(await readFileLeads())]);
   }
+  // Real contacts also go to the Tera CRM. After the response, so a slow or failing Tera never delays or loses the lead.
+  if (shouldForwardLead(lead)) after(() => forwardLeadToTera(lead));
   return lead;
 }
 

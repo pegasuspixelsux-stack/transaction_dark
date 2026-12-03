@@ -36,6 +36,8 @@ export type PublishStatus = "draft" | "published";
 
 export interface AdminProperty {
   id: string;
+  /** Set on properties synced from the Tera CRM (see lib/tera.ts). Manual properties have none. */
+  tera?: { id: string; stamp: string; active: boolean };
   title: string;
   listingType: ListingType;
   price: number;
