@@ -24,7 +24,7 @@ export async function SiteHeader() {
   const { lat, lng } = config.address.coordinates;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] header-fade pb-10 transition-colors sm:pb-0 sm:border-b sm:border-hairline sm:bg-surface/75 sm:backdrop-blur-md dark:sm:border-white/10 dark:text-white">
+    <header className="sticky inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] bg-transparent dark:text-white">
       <nav className="container-page flex items-center justify-between py-5">
         <Link
           href="/"

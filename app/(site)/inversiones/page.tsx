@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function InversionesPage() {
   return (
     <>
-      <main className="pt-16 sm:pt-20">
+      <main>
         <InvestmentSections />
       </main>
       <SiteFooter />

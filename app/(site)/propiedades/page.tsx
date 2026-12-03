@@ -51,7 +51,7 @@ export default async function PropiedadesPage({
   return (
     <>
     {/* Bottom padding matches the site's section rhythm before the footer. */}
-    <main className="container-page pb-24 pt-16 sm:pb-32 sm:pt-28">
+    <main className="container-page pb-24 pt-4 sm:pb-32 sm:pt-12">
       <header className="mb-6 sm:mb-12 max-w-2xl">
         <p className="hidden sm:block text-xs uppercase tracking-luxury text-ink-muted">Cartera</p>
         <h1 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">

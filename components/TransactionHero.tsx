@@ -28,7 +28,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
   const tag = current ? zonePlace(current.zone, current.city) : "";
 
   return (
-    <section className="relative flex h-[105dvh] min-h-[30rem] w-full flex-col overflow-hidden bg-surface dark:bg-zinc-950">
+    <section className="relative flex h-[75dvh] min-h-[30rem] w-full flex-col overflow-hidden rounded-t-[min(8vw,2rem)] bg-surface dark:bg-zinc-950">
       {HERO_PROPERTIES.length > 0 ? (
         <HeroSlideshow properties={HERO_PROPERTIES} active={activeSlide} />
       ) : null}
@@ -66,7 +66,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
 
       {/* Property info lower left corner. */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 text-white">
-        <div className="container-page !px-6 pb-[15svh] pt-4 sm:pb-20">
+        <div className="container-page !px-6 pb-[8svh] pt-4 sm:pb-8">
           {current ? (
             <div key={current.id}>
               <p className={`mb-2 text-xl md:hidden ${textShadow}`}>{displayPrice(current)}</p>
