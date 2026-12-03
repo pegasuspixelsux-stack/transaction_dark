@@ -19,7 +19,7 @@ const LEGAL_ADVISORS = ["Escribano", "Contador", "Abogado", "Agrimensor"];
 
 export function Team() {
   return (
-    <section className="bg-surface-raised">
+    <section className="relative z-50 -mt-[min(8vw,2rem)] rounded-t-[min(8vw,2rem)] sm:-mt-12 sm:rounded-t-[3rem] bg-surface-raised">
       <div className="container-page py-12 sm:py-32">
       <div className="grid gap-6 sm:gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="px-3 sm:px-0">
