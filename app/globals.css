@@ -280,17 +280,7 @@ html.dark [data-mobile-nav] {
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-rise {
-    animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  [data-reveal] {
-    transition:
-      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  [data-reveal][data-reveal-hidden] {
-    opacity: 0;
-    transform: translateY(2.5rem);
-  }
 }
