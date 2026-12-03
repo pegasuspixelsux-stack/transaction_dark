@@ -8,13 +8,13 @@ import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { label: "Inicio", href: "/", icon: House, match: (p: string) => p === "/" },
-  { label: "Catálogo", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
   { label: "Zonas", href: "/#zonas", icon: MapPin, match: () => false },
+  { label: "Propiedades", href: "/propiedades", icon: LayoutGrid, match: (p: string) => p.startsWith("/propiedades") },
   { label: "Contacto", href: "/#contacto", icon: Mail, match: () => false },
 ];
 
 const itemClass =
-  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.6875rem] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-400";
+  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.625rem] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-400";
 
 /**
  * Floating pill stuck to the bottom of the screen, with a button for each section. Mobile only.
