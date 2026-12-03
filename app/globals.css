@@ -74,8 +74,14 @@ html.dark section {
 }
 
 html.dark header {
-  background-color: transparent !important; /* the header paints its own fade gradient */
+  background-color: transparent !important; /* mobile: the header paints its own fade gradient */
   color: #fafafa !important;
+}
+
+@media (min-width: 40rem) {
+  html.dark header {
+    background-color: rgba(10, 26, 46, 0.75) !important; /* desktop: glass blur */
+  }
 }
 
 html.dark footer {

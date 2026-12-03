@@ -90,17 +90,17 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
             {heroOverlay}
           </PropertySlideshow>
         ) : (
-          <section className="relative flex h-[60svh] w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
+          <section className="relative flex h-[75svh] w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
             Fotos próximamente
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-4 z-10 md:bottom-8">
+            <div className="absolute inset-x-0 bottom-[9svh] z-10 md:bottom-8">
               <div className="mx-auto w-full max-w-[calc(1000px+4rem)] px-6 normal-case tracking-normal md:px-8">{heroOverlay}</div>
             </div>
           </section>
         )}
 
         {/* Property Info Section */}
-        <section className="mx-auto w-full max-w-[calc(1000px+4rem)] px-6 pb-24 pt-8 sm:pb-32 md:px-8 md:pt-32">
+        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1000px+4rem)] rounded-t-[min(8vw,2rem)] bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
           {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
           <header className="mb-12 md:hidden">
             <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">{place}</p>

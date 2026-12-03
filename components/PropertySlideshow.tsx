@@ -51,7 +51,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
 
   return (
     <>
-    <section className="relative h-[60svh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
+    <section className="relative h-[75svh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
       {/* Images */}
       {images.map((image, index) => (
         <div
@@ -99,17 +99,18 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
         <ChevronRight size={24} />
       </button>
 
+      {/* Desktop only: full-width dark gradient along the bottom edge, behind the Ref./title text.
+          Phones have no overlay text, so no gradient. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] hidden h-56 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:block"
+      />
+
       {/* Bottom-left overlay, aligned with the 1000px page grid */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 md:pointer-events-auto md:bottom-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-[9svh] z-10 md:pointer-events-auto md:bottom-8">
         <div className="mx-auto flex w-full max-w-[calc(1000px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
           {/* Takes all the width left of the slide controls (the title truncates inside it). */}
           <div className="relative isolate min-w-0 flex-1">
-            {/* Desktop only: a soft dark glow just behind the Ref./title text, fading out around it,
-                so the rest of the photo stays clear. Phones have no overlay text, so no glow. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 hidden bg-[radial-gradient(ellipse_at_left_bottom,rgb(0_0_0/0.6)_0%,rgb(0_0_0/0.35)_45%,transparent_75%)] md:block"
-            />
             {children}
           </div>
           {images.length > 1 ? (
