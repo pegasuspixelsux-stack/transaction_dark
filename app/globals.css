@@ -84,7 +84,7 @@ html.dark section {
 }
 
 html.dark header {
-  background-color: transparent !important;
+  background-color: #0a1a2e !important;
   color: #fafafa !important;
 }
 
@@ -266,11 +266,20 @@ html.dark [data-mobile-nav] {
   }
 }
 
-/* Entrance animations: slide up from the bottom. Only opacity and transform move. */
-@keyframes rise-in {
+/* Entrance on load, very slow: the top bar slides down, the intro section slides up. */
+@keyframes header-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro-rise {
   from {
     opacity: 0;
-    transform: translateY(2.5rem);
+    transform: translateY(24svh);
   }
   to {
     opacity: 1;
@@ -279,8 +288,11 @@ html.dark [data-mobile-nav] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animate-rise {
-    animation: rise-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .animate-header-drop {
+    animation: header-drop 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  .animate-intro-rise {
+    animation: intro-rise 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }

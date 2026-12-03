@@ -6,7 +6,6 @@ import { Team } from "@/components/Team";
 import { InvestmentsIntro } from "@/components/InvestmentsIntro";
 import { Contact } from "@/components/Contact";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ScrollReveal } from "@/components/ScrollReveal";
 import { AGenteConcierge } from "@/components/AGenteConcierge";
 import { isAgentEnabled } from "@/lib/site-config";
 import { getSiteConfig, waNumber } from "@/lib/server/public-config";
@@ -17,7 +16,6 @@ export default async function Home() {
   const heroProperties = pickHero(await getPublicProperties());
   return (
     <>
-      <ScrollReveal />
       <TransactionHero properties={heroProperties} />
       <BrandStatement />
       <FeaturedProperties />

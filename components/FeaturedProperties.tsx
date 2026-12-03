@@ -5,7 +5,7 @@ import { PropertyCard } from "@/components/PropertyCard";
 export async function FeaturedProperties() {
   const featured = pickFeatured(await getPublicProperties());
   return (
-    <section data-reveal className="relative z-30 -mt-[min(8vw,2rem)] rounded-t-[min(8vw,2rem)] sm:mt-0 sm:rounded-none bg-surface-raised">
+    <section className="relative z-30 -mt-[min(8vw,2rem)] rounded-t-[min(8vw,2rem)] sm:mt-0 sm:rounded-none bg-surface-raised">
       <div className="container-page py-12 sm:py-32">
       <header className="mb-7 px-3 sm:mb-14 sm:px-0 flex items-end justify-between gap-6">
         <div>
