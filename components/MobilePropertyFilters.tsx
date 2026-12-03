@@ -42,7 +42,7 @@ export function MobilePropertyFilters({ types }: { types: PropertyTypeDef[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="-mx-4 flex gap-5 overflow-x-auto px-4 [scrollbar-width:none]">
+      <div className="-mx-3 flex gap-5 overflow-x-auto px-3 [scrollbar-width:none] sm:-mx-6 sm:px-6">
         {allItems.map(({ label, key, value, group }) => {
             const isSelected =
               (group === "zona" && selectedZones.includes(value)) ||

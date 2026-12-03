@@ -63,12 +63,12 @@ export default async function PropiedadesPage({
         <MobilePropertyFilters types={typeList} />
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
         <div className="hidden lg:block">
           <PropertyFilters zones={zoneList} types={typeList} />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="mb-8">
             <p className="text-xs uppercase tracking-luxury text-ink-muted">
               {results.length}{" "}
