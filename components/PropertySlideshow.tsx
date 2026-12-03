@@ -51,7 +51,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
 
   return (
     <>
-    <section className="relative h-[75svh] w-full overflow-hidden bg-neutral-950 sm:h-auto sm:min-h-dvh">
+    <section className="relative h-[calc(100dvh-var(--nav-gap)-var(--nav-pill)-0.75rem+var(--intro-overlap))] min-h-[30rem] sm:h-auto sm:min-h-dvh w-full overflow-hidden bg-neutral-950">
       {/* Images */}
       {images.map((image, index) => (
         <div
@@ -99,11 +99,10 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
         <ChevronRight size={24} />
       </button>
 
-      {/* Desktop only: full-width dark gradient along the bottom edge, behind the Ref./title text.
-          Phones have no overlay text, so no gradient. */}
+      {/* Full-width dark gradient along the bottom edge, behind the Ref./title text. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] hidden h-56 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:block"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-72 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:h-56"
       />
 
       {/* Bottom-left overlay, aligned with the 1000px page grid */}

@@ -52,7 +52,6 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
     "Almacenamiento",
   ];
 
-  const place = property.location && property.location !== property.zone ? `${property.location} | ${property.zone}` : property.zone;
   const specs = [
     property.bedrooms > 0 ? { icon: Bed, text: `${property.bedrooms} ${property.bedrooms === 1 ? "dorm" : "dorms"}` } : null,
     bathrooms > 0 ? { icon: Bath, text: `${bathrooms} ${bathrooms === 1 ? "baño" : "baños"}` } : null,
@@ -62,19 +61,16 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
     property.frontage ? { icon: MoveHorizontal, text: `Frente ${property.frontage.toLocaleString("es-UY")} m` } : null,
   ].filter((x): x is NonNullable<typeof x> => x !== null);
 
-  // Phones: the photo carries only the reference; place and title sit below it so the image stays clear.
-  // From md up, everything overlays the slideshow as before. Only one <h1> is displayed at a time.
+  // Reference, place and title overlay the hero photo on every screen size.
   const heroOverlay = (
     <div className="text-white">
       <p className="text-xs uppercase tracking-luxury text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
-        {/* Phones: just the Ref. Desktop: Ref., zone, city. */}
-        Ref. {property.id}
-        <span className="hidden md:inline"> · {zonePlace(property.zone, property.city)}</span>
+        Ref. {property.id} · {zonePlace(property.zone, property.city)}
       </p>
-      {/* Desktop: one line across the full content width; a longer title ends in "…" (full title on hover). */}
+      {/* Phones: wraps. Desktop: one line across the full content width; a longer title ends in "…" (full title on hover). */}
       <h1
         title={property.title}
-        className="mt-2 hidden w-full truncate font-display text-5xl font-normal leading-tight tracking-tight drop-shadow-md md:block"
+        className="mt-2 w-full font-display text-3xl font-normal leading-tight tracking-tight drop-shadow-md md:truncate md:text-5xl"
       >
         {property.title}
       </h1>
@@ -90,7 +86,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
             {heroOverlay}
           </PropertySlideshow>
         ) : (
-          <section className="relative flex h-[75svh] w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60 sm:h-auto sm:min-h-dvh">
+          <section className="relative flex h-[calc(100dvh-var(--nav-gap)-var(--nav-pill)-0.75rem+var(--intro-overlap))] min-h-[30rem] sm:h-auto sm:min-h-dvh w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60">
             Fotos próximamente
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-[9svh] z-10 md:bottom-8">
@@ -101,14 +97,6 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
 
         {/* Property Info Section */}
         <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1000px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
-          {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
-          <header className="mb-12 md:hidden">
-            <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">{place}</p>
-            <h1 className="mt-2 font-display text-3xl font-normal tracking-tight text-ink dark:text-white">
-              {property.title}
-            </h1>
-          </header>
-
           {/* Description Section */}
           <div className="mb-24">
             <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink dark:text-white/90">
