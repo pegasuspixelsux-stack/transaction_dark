@@ -28,7 +28,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
   const tag = current ? zonePlace(current.zone, current.city) : "";
 
   return (
-    <section className="relative flex h-[85svh] sm:min-h-svh w-full flex-col overflow-hidden bg-surface dark:bg-zinc-950">
+    <section className="relative flex h-svh min-h-[30rem] w-full flex-col overflow-hidden bg-surface dark:bg-zinc-950">
       {HERO_PROPERTIES.length > 0 ? (
         <HeroSlideshow properties={HERO_PROPERTIES} active={activeSlide} />
       ) : null}
@@ -66,9 +66,10 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
 
       {/* Property info lower left corner. */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 text-white">
-        <div className="container-page !px-6 pb-20 pt-4">
+        <div className="container-page !px-6 pb-[15svh] pt-4 sm:pb-20">
           {current ? (
             <div key={current.id}>
+              <p className={`mb-2 text-xl md:hidden ${textShadow}`}>{displayPrice(current)}</p>
               <p className={`text-xs uppercase tracking-luxury text-white/80 ${textShadow}`}>
                 Ref. {current.id} · {tag}
               </p>
@@ -91,16 +92,16 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
       </div>
 
       {/* Dots navigation lower right corner. */}
-      <div className="absolute bottom-0 right-0 z-10 flex gap-2 p-6 pb-16 sm:pb-20">
+      <div className="absolute right-0 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 p-6">
         {HERO_PROPERTIES.map((_, index) => (
           <button
             key={index}
             onClick={() => setActiveSlide(index)}
             aria-label={`Slide ${index + 1}`}
-            className={`h-2 w-2 rounded-full transition-all ${
+            className={`w-2 rounded-full transition-all ${
               activeSlide === index
-                ? "w-6 bg-white"
-                : "bg-white/50 hover:bg-white/75"
+                ? "h-6 bg-white"
+                : "h-2 bg-white/50 hover:bg-white/75"
             }`}
           />
         ))}

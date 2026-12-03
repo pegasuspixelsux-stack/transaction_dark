@@ -66,7 +66,7 @@ html.dark section {
 }
 
 html.dark header {
-  background-color: rgba(10, 26, 46, 0.85) !important;
+  background-color: transparent !important; /* the header paints its own fade gradient */
   color: #fafafa !important;
 }
 

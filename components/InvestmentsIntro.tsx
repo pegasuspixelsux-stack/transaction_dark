@@ -8,8 +8,8 @@ export function InvestmentsIntro() {
       id="inversiones"
       className="scroll-mt-24 border-y border-hairline bg-surface dark:border-white/10 dark:bg-neutral-900"
     >
-      <div className="container-page grid gap-12 py-24 sm:py-32 lg:grid-cols-2 lg:gap-16">
-        <div>
+      <div className="container-page grid gap-8 py-12 sm:gap-12 sm:py-32 lg:grid-cols-2 lg:gap-16">
+        <div className="px-3 sm:px-0">
           <p className="text-xs uppercase tracking-luxury text-ink-muted">Inversiones</p>
           <h2 className="mt-3 font-display text-3xl font-normal tracking-tight sm:text-4xl">
             Invertir en la costa de Uruguay
@@ -20,7 +20,7 @@ export function InvestmentsIntro() {
             asesoramiento legal y fiscal en cada etapa.
           </p>
         </div>
-        <div>
+        <div className="px-3 sm:px-0">
           <InvestmentsHighlights />
           <Link
             href="/inversiones"

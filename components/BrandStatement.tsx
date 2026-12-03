@@ -1,7 +1,7 @@
 export function BrandStatement() {
   return (
-    <section id="nosotros" className="relative z-20 -mt-8 scroll-mt-24 rounded-t-[2rem] bg-surface sm:-mt-12 sm:rounded-t-[3rem]">
-      <div className="mx-auto max-w-4xl px-6 pb-28 pt-12 text-center sm:py-40">
+    <section id="nosotros" className="relative z-20 -mt-[6svh] scroll-mt-24 rounded-t-[min(8vw,2rem)] bg-surface sm:-mt-12 sm:rounded-t-[3rem]">
+      <div className="mx-auto max-w-4xl px-6 pb-16 pt-14 text-center sm:py-40">
       <p className="mb-6 text-xs uppercase tracking-luxury text-ink-muted">Nosotros</p>
       <p className="font-display text-2xl font-normal leading-snug tracking-tight sm:text-3xl lg:text-4xl">
         Conectamos personas y espacios en Punta del Este y su entorno. Trabajamos con una
