@@ -43,6 +43,12 @@
 
 :root {
   color-scheme: light;
+  /* Mobile home layout: the intro section's top edge sits one nav-padding (0.75rem, same as the pill's
+     side gap) above the bottom nav pill, so the pill looks inset in the intro section. */
+  --header-h: 4.25rem; /* top bar height, below the safe area */
+  --nav-gap: max(0.75rem, env(safe-area-inset-bottom)); /* pill's bottom gap */
+  --nav-pill: 3.875rem; /* pill height */
+  --intro-overlap: 6svh; /* how far the intro section rides up over the hero */
 }
 
 /* Never let anything push the page sideways on phones. */

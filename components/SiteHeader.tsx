@@ -25,7 +25,7 @@ export async function SiteHeader() {
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   return (
     <header className="sticky inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] bg-transparent dark:text-white">
-      <nav className="container-page flex items-center justify-between py-5">
+      <nav className="container-page flex h-[var(--header-h)] items-center justify-between">
         <Link
           href="/"
           aria-label="Transaction — inicio"
