@@ -100,7 +100,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* Property Info Section */}
-        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1000px+4rem)] rounded-t-[min(8vw,2rem)] bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
+        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1000px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
           {/* Phones only: title below the slideshow (it overlays the photo from md up). */}
           <header className="mb-12 md:hidden">
             <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">{place}</p>
