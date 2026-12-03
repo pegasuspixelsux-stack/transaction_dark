@@ -45,6 +45,14 @@
   color-scheme: light;
 }
 
+/* Never let anything push the page sideways on phones. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 html.dark {
   color-scheme: dark;
   background-color: #0a1a2e !important;

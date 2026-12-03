@@ -256,7 +256,7 @@ export function AGenteConcierge({
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
             role="dialog"
             aria-label="Asistente AGENTE"
-            className="fixed bottom-32 right-6 sm:bottom-6 z-50 flex w-[calc(100vw-3rem)] max-w-sm origin-bottom-right flex-col border border-white/10 bg-[#0b0b0b] text-[#f5f5f0] shadow-[0_20px_70px_rgba(0,0,0,0.4)]"
+            className="fixed bottom-32 right-6 sm:bottom-6 z-50 flex w-[calc(100%-3rem)] max-w-sm origin-bottom-right flex-col border border-white/10 bg-[#0b0b0b] text-[#f5f5f0] shadow-[0_20px_70px_rgba(0,0,0,0.4)]"
           >
             <header className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div className="flex items-center gap-2.5">

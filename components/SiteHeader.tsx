@@ -29,19 +29,19 @@ export async function SiteHeader() {
         <Link
           href="/"
           aria-label="Transaction — inicio"
-          className={`flex items-center gap-2.5 ${focusRing}`}
+          className={`flex min-w-0 items-center gap-2 sm:gap-2.5 ${focusRing}`}
         >
           {logos.light ? (
             <>
-              <Image src={logos.light} alt="" width={112} height={28} className="h-7 w-auto max-w-28 object-contain dark:hidden" />
-              <Image src={logos.dark} alt="" width={112} height={28} className="hidden h-7 w-auto max-w-28 object-contain dark:block" />
+              <Image src={logos.light} alt="" width={112} height={28} className="h-7 w-auto max-w-20 shrink-0 object-contain sm:max-w-28 dark:hidden" />
+              <Image src={logos.dark} alt="" width={112} height={28} className="hidden h-7 w-auto max-w-20 shrink-0 object-contain sm:max-w-28 dark:block" />
             </>
           ) : (
             <div className="flex size-4 items-center justify-center rounded-full border border-blue-800 dark:border-sky-600 text-[8px] font-bold text-blue-800 dark:text-sky-600">
               T
             </div>
           )}
-          <span className="text-sm font-light uppercase tracking-wordmark text-ink dark:text-white">
+          <span className="truncate text-xs font-light uppercase tracking-[0.2em] text-ink sm:text-sm sm:tracking-wordmark dark:text-white">
             {config.agency.name}
           </span>
         </Link>
@@ -59,7 +59,7 @@ export async function SiteHeader() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-5 sm:gap-6">
+        <div className="flex shrink-0 items-center gap-4 sm:gap-6">
           <a
             href={mapsHref}
             target="_blank"
