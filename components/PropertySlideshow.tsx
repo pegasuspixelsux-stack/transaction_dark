@@ -121,9 +121,9 @@ export function PropertySlideshow({ images: allImages, imageMeta, title, childre
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-72 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:h-56"
       />
 
-      {/* Bottom-left overlay, aligned with the 1000px page grid */}
+      {/* Bottom-left overlay, aligned with the 1400px page grid */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[9svh] z-10 md:pointer-events-auto md:bottom-8">
-        <div className="mx-auto flex w-full max-w-[calc(1000px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
+        <div className="mx-auto flex w-full max-w-[calc(1400px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
           {/* Takes all the width left of the slide controls (the title truncates inside it). */}
           <div className="relative isolate min-w-0 flex-1">
             {children}

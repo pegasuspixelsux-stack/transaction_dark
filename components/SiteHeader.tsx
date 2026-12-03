@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { SOCIAL } from "@/components/social-icons";
+import { HeaderScrollState } from "@/components/HeaderScrollState";
 import { MobileNav } from "@/components/MobileNav";
 import { getSiteConfig, telHref } from "@/lib/server/public-config";
 import { brandLogos } from "@/lib/site-config";
@@ -24,7 +25,8 @@ export async function SiteHeader() {
   const { lat, lng } = config.address.coordinates;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 animate-header-drop rounded-b-xl bg-surface pt-[env(safe-area-inset-top)] dark:text-white">
+    <header className="fixed inset-x-0 top-0 z-50 animate-header-drop rounded-b-xl bg-surface pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter] duration-300 motion-reduce:transition-none nav:rounded-none nav:data-scrolled:bg-surface/70 nav:data-scrolled:backdrop-blur-xl dark:text-white">
+      <HeaderScrollState />
       <nav className="container-page flex h-[var(--header-h)] items-center justify-between">
         <Link
           href="/"

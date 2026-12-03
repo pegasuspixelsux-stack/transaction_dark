@@ -4,6 +4,7 @@ import { getPublicProperties } from "@/lib/server/public-properties";
 import { PropertySlideshow } from "@/components/PropertySlideshow";
 import { PropertyInquiryActions } from "@/components/PropertyInquiryActions";
 import { AgentCard } from "@/components/AgentCard";
+import { AlternativeProperties } from "@/components/AlternativeProperties";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AGenteConcierge } from "@/components/AGenteConcierge";
 import { findZone, zonePlace } from "@/lib/zones";
@@ -16,7 +17,8 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const config = await getSiteConfig();
   const whatsapp = waNumber(config.whatsapp.primary.number);
-  const property = (await getPublicProperties()).find((p) => p.id === id);
+  const allProperties = await getPublicProperties();
+  const property = allProperties.find((p) => p.id === id);
 
   if (!property) {
     notFound();
@@ -92,129 +94,131 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
             Fotos próximamente
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-[9svh] z-10 md:bottom-8">
-              <div className="mx-auto w-full max-w-[calc(1000px+4rem)] px-6 normal-case tracking-normal md:px-8">{heroOverlay}</div>
+              <div className="mx-auto w-full max-w-[calc(1400px+4rem)] px-6 normal-case tracking-normal md:px-8">{heroOverlay}</div>
             </div>
           </section>
         )}
 
-        {/* Property Info Section */}
-        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1000px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
-          {/* Description Section */}
-          <div className="mb-24">
-            <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink dark:text-white/90">
-              {specs.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2">
-                  <Icon className="size-4 text-blue-800 dark:text-blue-100" aria-hidden />
-                  {text}
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">
-              Descripción
-            </p>
-            <p className="mt-6 text-base leading-relaxed text-ink-muted dark:text-white/75">
-              {description}
-            </p>
-          </div>
-
-          {/* Features & Amenities */}
-          <div className="mb-24 grid gap-12 lg:grid-cols-2">
-            <div>
-              <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
-                Características
-              </h2>
-              <ul className="mt-6 space-y-3">
-                {features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-base text-ink-muted dark:text-white/75"
-                  >
-                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
-                    {feature}
+        {/* Property Info Section: 80% description + features, 20% price, agent and map (stacked below lg). */}
+        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1400px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
+          <div className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,1fr)]">
+            {/* Left: specs, description, features and amenities */}
+            <div className="min-w-0">
+              <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink dark:text-white/90">
+                {specs.map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-center gap-2">
+                    <Icon className="size-4 text-blue-800 dark:text-blue-100" aria-hidden />
+                    {text}
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
-                Amenities
-              </h2>
-              <ul className="mt-6 space-y-3">
-                {amenities.map((amenity) => (
-                  <li
-                    key={amenity}
-                    className="flex items-start gap-3 text-base text-ink-muted dark:text-white/75"
-                  >
-                    <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
-                    {amenity}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="mb-24">
-            <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
-              Ubicación
-            </h2>
-            <p className="mt-4 flex items-start gap-3 text-base text-ink-muted dark:text-white/75">
-              <MapPin className="mt-1 size-5 shrink-0 text-blue-800 dark:text-blue-100" aria-hidden />
-              <span>{property.zone}, Maldonado</span>
-            </p>
-            <iframe
-              title={`Mapa de la zona ${property.zone}`}
-              src={`https://maps.google.com/maps?q=${center.lat},${center.lng}&z=13&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="mt-6 aspect-[4/3] w-full border border-hairline sm:aspect-video dark:border-white/10"
-            />
-            <p className="mt-2 text-xs text-ink-muted dark:text-white/60">
-              Ubicación aproximada de la zona.
-            </p>
-          </div>
-
-          {/* Contact Section */}
-          <div className="border-t border-hairline pt-24 dark:border-white/10">
-            <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
-              Costos e información de contacto
-            </h2>
-            <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-base dark:divide-white/10 dark:border-white/10">
-              <div className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="text-ink-muted dark:text-white/75">Precio</dt>
-                <dd className="font-display text-2xl text-ink dark:text-white">{property.priceText || `US$ ${property.price.toLocaleString("es-UY")}`}</dd>
-              </div>
-              {property.commonExpenses !== undefined ? (
-                <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-ink-muted dark:text-white/75">Gastos comunes (mensual)</dt>
-                  <dd className="text-ink dark:text-white">US$ {property.commonExpenses.toLocaleString("es-UY")}</dd>
-                </div>
-              ) : null}
-              {property.annualTaxes !== undefined ? (
-                <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-ink-muted dark:text-white/75">Impuestos (anual)</dt>
-                  <dd className="text-ink dark:text-white">US$ {property.annualTaxes.toLocaleString("es-UY")}</dd>
-                </div>
-              ) : null}
-            </dl>
-            {property.commonExpenses === undefined && property.annualTaxes === undefined ? (
-              <p className="mt-4 text-sm text-ink-muted dark:text-white/75">
-                Consultá por gastos comunes e impuestos con un asesor.
+              <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">
+                Descripción
               </p>
-            ) : null}
+              <p className="mt-6 max-w-prose text-base leading-relaxed text-ink-muted dark:text-white/75">
+                {description}
+              </p>
 
-            <AgentCard
-              name={config.agency.name}
-              logos={brandLogos(config.agency)}
-              whatsapp={config.whatsapp.primary.number}
-              phone={config.contact.phones[0] ?? ""}
-              propertyId={property.id}
-              propertyTitle={property.title}
-            >
-              <PropertyInquiryActions propertyId={property.id} propertyTitle={property.title} />
-            </AgentCard>
+              <div className="mt-24 grid gap-12 sm:grid-cols-2">
+                <div>
+                  <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+                    Características
+                  </h2>
+                  <ul className="mt-6 space-y-3">
+                    {features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-base text-ink-muted dark:text-white/75"
+                      >
+                        <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white sm:text-3xl">
+                    Amenities
+                  </h2>
+                  <ul className="mt-6 space-y-3">
+                    {amenities.map((amenity) => (
+                      <li
+                        key={amenity}
+                        className="flex items-start gap-3 text-base text-ink-muted dark:text-white/75"
+                      >
+                        <span className="mt-1.5 size-2 rounded-full bg-blue-800 dark:bg-blue-100 flex-shrink-0" />
+                        {amenity}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: price, agent contact and map */}
+            <aside aria-label="Precio, contacto y ubicación" className="min-w-0">
+              <div>
+                <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">Precio</p>
+                <p className="mt-2 font-display text-3xl text-ink dark:text-white">
+                  {property.priceText || `US$ ${property.price.toLocaleString("es-UY")}`}
+                </p>
+                {property.commonExpenses !== undefined || property.annualTaxes !== undefined ? (
+                  <dl className="mt-4 divide-y divide-hairline border-y border-hairline text-sm dark:divide-white/10 dark:border-white/10">
+                    {property.commonExpenses !== undefined ? (
+                      <div className="flex items-baseline justify-between gap-3 py-3">
+                        <dt className="text-ink-muted dark:text-white/75">Gastos comunes (mensual)</dt>
+                        <dd className="shrink-0 text-ink dark:text-white">US$ {property.commonExpenses.toLocaleString("es-UY")}</dd>
+                      </div>
+                    ) : null}
+                    {property.annualTaxes !== undefined ? (
+                      <div className="flex items-baseline justify-between gap-3 py-3">
+                        <dt className="text-ink-muted dark:text-white/75">Impuestos (anual)</dt>
+                        <dd className="shrink-0 text-ink dark:text-white">US$ {property.annualTaxes.toLocaleString("es-UY")}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                ) : (
+                  <p className="mt-3 text-sm text-ink-muted dark:text-white/75">
+                    Consultá por gastos comunes e impuestos con un asesor.
+                  </p>
+                )}
+              </div>
+
+              <AgentCard
+                name={config.agency.name}
+                logos={brandLogos(config.agency)}
+                whatsapp={config.whatsapp.primary.number}
+                phone={config.contact.phones[0] ?? ""}
+                propertyId={property.id}
+                propertyTitle={property.title}
+              >
+                <PropertyInquiryActions propertyId={property.id} propertyTitle={property.title} />
+              </AgentCard>
+
+              <div className="mt-8">
+                <h2 className="font-display text-2xl font-normal tracking-tight text-ink dark:text-white">
+                  Ubicación
+                </h2>
+                <p className="mt-3 flex items-start gap-2 text-sm text-ink-muted dark:text-white/75">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-blue-800 dark:text-blue-100" aria-hidden />
+                  <span>{property.zone}, Maldonado</span>
+                </p>
+                <iframe
+                  title={`Mapa de la zona ${property.zone}`}
+                  src={`https://maps.google.com/maps?q=${center.lat},${center.lng}&z=13&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="mt-4 aspect-[4/3] w-full border border-hairline lg:aspect-square dark:border-white/10"
+                />
+                <p className="mt-2 text-xs text-ink-muted dark:text-white/60">
+                  Ubicación aproximada de la zona.
+                </p>
+              </div>
+            </aside>
           </div>
         </section>
+
+        <AlternativeProperties all={allProperties} current={property} />
       </main>
 
       <SiteFooter />
