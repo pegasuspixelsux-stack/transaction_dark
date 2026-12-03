@@ -7,6 +7,7 @@ import { AgentCard } from "@/components/AgentCard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AGenteConcierge } from "@/components/AGenteConcierge";
 import { findZone, zonePlace } from "@/lib/zones";
+import { displayPrice } from "@/lib/properties";
 import { brandLogos, isAgentEnabled } from "@/lib/site-config";
 import { getPublicPropertyTypes, getPublicZones, getSiteConfig, waNumber } from "@/lib/server/public-config";
 import { findType } from "@/lib/property-types";
@@ -64,6 +65,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   // Reference, place and title overlay the hero photo on every screen size.
   const heroOverlay = (
     <div className="text-white">
+      <p className="mb-2 text-xl font-light tracking-tight drop-shadow-md md:text-2xl">{displayPrice(property)}</p>
       <p className="text-xs uppercase tracking-luxury text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
         Ref. {property.id} · {zonePlace(property.zone, property.city)}
       </p>

@@ -7,6 +7,7 @@ import { usePropertyTypes, useZones } from "@/lib/admin/use-zones";
 import { formatMoney } from "@/lib/admin/utils";
 import type { AdminProperty, PublishStatus } from "@/types/admin";
 import { cn } from "@/lib/utils";
+import { viewStyle } from "@/lib/image-meta";
 import { PropertyForm } from "./PropertyForm";
 import { PropertyImport } from "./PropertyImport";
 import {
@@ -218,9 +219,30 @@ export function PropertiesManager() {
                 <tr key={p.id} className="transition-colors duration-200 hover:bg-slate-50">
                   <td className="px-5 py-3 font-mono text-xs text-admin-muted">{p.id}</td>
                   <td className="px-5 py-3">
-                    <p className="text-admin-ink">{p.title}</p>
-                    <p className="text-admin-muted">{p.location}</p>
-                    {flagBadges(p)}
+                    <div className="flex items-center gap-3">
+                      {p.imageUrl ? (
+                        <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-admin-line bg-admin-line/40">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary admin-supplied host */}
+                          <img
+                            src={p.imageUrl}
+                            alt=""
+                            loading="lazy"
+                            className="absolute inset-0 size-full object-cover"
+                            style={viewStyle(p.imageMeta?.[p.imageUrl], "desktop-landscape")}
+                          />
+                          {(p.images?.length ?? 0) > 1 ? (
+                            <span className="absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 text-caption leading-4 text-white">{p.images!.length}</span>
+                          ) : null}
+                        </span>
+                      ) : (
+                        <span aria-hidden className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-dashed border-admin-line text-caption text-admin-muted">Sin foto</span>
+                      )}
+                      <div className="min-w-0">
+                        <p className="text-admin-ink">{p.title}</p>
+                        <p className="text-admin-muted">{p.location}</p>
+                        {flagBadges(p)}
+                      </div>
+                    </div>
                   </td>
                   <td className="px-5 py-3 text-admin-muted">{listingLabel(p.listingType)}</td>
                   <td className="px-5 py-3">{p.priceText || formatMoney(p.price, p.currency)}</td>
