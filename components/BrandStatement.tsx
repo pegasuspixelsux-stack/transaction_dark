@@ -1,6 +1,6 @@
 export function BrandStatement() {
   return (
-    <section id="nosotros" className="relative z-20 -mt-[var(--intro-overlap)] scroll-mt-24 rounded-t-[min(8vw,2rem)] bg-surface sm:mt-0 sm:rounded-none">
+    <section id="nosotros" className="relative z-20 -mt-[var(--intro-overlap)] scroll-mt-24 bg-surface sm:mt-0">
       <div className="mx-auto max-w-4xl px-6 pb-16 pt-20 text-center sm:py-40">
       <p className="mb-6 text-xs uppercase tracking-luxury text-ink-muted">Nosotros</p>
       <p className="font-display text-2xl font-normal leading-snug tracking-tight sm:text-3xl lg:text-4xl">
