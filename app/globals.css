@@ -46,6 +46,10 @@
 }
 
 /* Never let anything push the page sideways on phones. */
+html {
+  background-color: #ffffff; /* matches theme-color so overscroll and bar seams stay invisible */
+}
+
 html,
 body {
   max-width: 100%;
@@ -259,5 +263,32 @@ html.dark [data-mobile-nav] {
   h3 {
     text-align: left;
     text-wrap: balance;
+  }
+}
+
+/* Phone header: long, eased multi-stop fade from the solid page color to transparent, so the
+   photo blends in with no visible edge or banding. Desktop uses the glass bar instead. */
+@media (max-width: 39.999rem) {
+  .header-fade {
+    --fade: #ffffff;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--fade) 100%, transparent) 0%,
+      color-mix(in srgb, var(--fade) 98.7%, transparent) 8%,
+      color-mix(in srgb, var(--fade) 95.3%, transparent) 16%,
+      color-mix(in srgb, var(--fade) 89.6%, transparent) 25%,
+      color-mix(in srgb, var(--fade) 81.6%, transparent) 34%,
+      color-mix(in srgb, var(--fade) 71.8%, transparent) 43%,
+      color-mix(in srgb, var(--fade) 60.6%, transparent) 52%,
+      color-mix(in srgb, var(--fade) 48.7%, transparent) 61%,
+      color-mix(in srgb, var(--fade) 36.9%, transparent) 70%,
+      color-mix(in srgb, var(--fade) 25.5%, transparent) 79%,
+      color-mix(in srgb, var(--fade) 14.9%, transparent) 88%,
+      color-mix(in srgb, var(--fade) 5.8%, transparent) 95%,
+      color-mix(in srgb, var(--fade) 0%, transparent) 100%
+    );
+  }
+  html.dark .header-fade {
+    --fade: #0a1a2e;
   }
 }

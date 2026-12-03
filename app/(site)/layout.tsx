@@ -8,7 +8,7 @@ import { brandingMetadata } from "@/lib/server/site-metadata";
 import "../globals.css";
 
 /** Lets the fixed bottom nav sit against the true screen edge on iOS Safari. */
-export const viewport: Viewport = { viewportFit: "cover" };
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };
 
 /** Title, description, favicon and share preview from the saved settings (Configuración del sitio). */
 export async function generateMetadata(): Promise<Metadata> {
