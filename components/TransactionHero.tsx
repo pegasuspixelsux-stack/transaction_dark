@@ -28,7 +28,7 @@ export function TransactionHero({ properties: HERO_PROPERTIES }: { properties: P
   const tag = current ? zonePlace(current.zone, current.city) : "";
 
   return (
-    <section className="relative flex h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top)-var(--nav-gap)-var(--nav-pill)-0.75rem+var(--intro-overlap))] min-h-[30rem] sm:h-[85dvh] w-full flex-col overflow-hidden rounded-t-[min(8vw,2rem)] bg-surface dark:bg-zinc-950">
+    <section className="animate-rise relative flex h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top)-var(--nav-gap)-var(--nav-pill)-0.75rem+var(--intro-overlap))] min-h-[30rem] sm:h-[85dvh] w-full flex-col overflow-hidden rounded-t-[min(8vw,2rem)] bg-surface dark:bg-zinc-950">
       {HERO_PROPERTIES.length > 0 ? (
         <HeroSlideshow properties={HERO_PROPERTIES} active={activeSlide} />
       ) : null}

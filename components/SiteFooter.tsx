@@ -32,7 +32,7 @@ export async function SiteFooter() {
     },
   ];
   return (
-    <footer className="border-t border-hairline dark:border-white/10 dark:bg-zinc-950">
+    <footer data-reveal className="border-t border-hairline dark:border-white/10 dark:bg-zinc-950">
       <div className="container-page py-16 dark:text-white">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-xs">
