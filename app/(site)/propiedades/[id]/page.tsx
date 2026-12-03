@@ -99,9 +99,9 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
           </section>
         )}
 
-        {/* Property Info Section: 70% description + features, 30% price, agent and map (stacked below lg). */}
+        {/* Property Info Section: 60% description + features, 40% price, agent and map (stacked below lg). */}
         <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1400px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
-          <div className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
+          <div className="grid gap-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             {/* Left: specs, description, features and amenities */}
             <div className="min-w-0">
               <ul className="mb-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink dark:text-white/90">
