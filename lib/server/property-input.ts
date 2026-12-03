@@ -1,5 +1,6 @@
 /** Validation and merge rules for saving a property. Server-only. */
 import type { AdminProperty, Currency, ListingType, PublishStatus } from "@/types/admin";
+import { sanitizeImageMeta } from "@/lib/image-meta";
 import { MAX_FEATURED, MAX_HERO } from "@/lib/server/property-store";
 
 export const LISTINGS: ListingType[] = ["sale", "rent"];
@@ -111,6 +112,11 @@ export function saveIntoCatalog(
     const imgs = list_(input.images, 500, 20);
     if (imgs.some((u) => !/^https?:\/\//i.test(u))) return bad("Las imágenes deben ser URLs http(s).");
     extra.images = imgs;
+  }
+  if ("imageMeta" in input) {
+    const urls = [imageUrl, ...(extra.images ?? existing?.images ?? [])].filter(Boolean);
+    const meta = sanitizeImageMeta(input.imageMeta, urls);
+    extra.imageMeta = Object.keys(meta).length ? meta : undefined;
   }
 
   const property: AdminProperty = {

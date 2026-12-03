@@ -13,7 +13,10 @@ import type { PropertyInput } from "@/lib/admin/admin-context";
 import type { PropertyType, PropertyZone } from "@/types/property";
 import { uploadImage } from "@/lib/admin/upload-image";
 import type { PropertyTypeDef } from "@/lib/property-types";
+import type { ImageMeta, ImageMetaMap } from "@/lib/image-meta";
 import { Button, Field, inputClass } from "./ui";
+import { PhotoTile } from "./PhotoTile";
+import { PhotoPreview } from "./PhotoPreview";
 
 interface FormState {
   title: string;
@@ -35,6 +38,8 @@ interface FormState {
   features: string[];
   /** Gallery in display order; the first photo is the cover. */
   photos: string[];
+  /** Focal point and device visibility per photo URL. */
+  imageMeta: ImageMetaMap;
   description: string;
   status: PublishStatus;
   assignedAgentId: string;
@@ -63,6 +68,7 @@ const empty: FormState = {
   frontage: "",
   features: [],
   photos: [],
+  imageMeta: {},
   description: "",
   status: "draft",
   assignedAgentId: "",
@@ -91,6 +97,7 @@ function fromProperty(p: AdminProperty): FormState {
     frontage: p.frontage === undefined ? "" : String(p.frontage),
     features: p.features,
     photos: [...new Set([p.imageUrl, ...(p.images ?? [])].filter(Boolean))],
+    imageMeta: p.imageMeta ?? {},
     description: p.description,
     status: p.status,
     assignedAgentId: p.assignedAgentId ?? "",
@@ -203,8 +210,12 @@ export function PropertyForm({
     setUrlDraft("");
   }
 
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const previewIndex = Math.max(0, form.photos.indexOf(previewUrl ?? ""));
+
   const makeCover = (i: number) => set("photos", [form.photos[i], ...form.photos.filter((_, j) => j !== i)]);
   const removePhoto = (i: number) => set("photos", form.photos.filter((_, j) => j !== i));
+  const setPhotoMeta = (url: string, meta: ImageMeta) => setForm((f) => ({ ...f, imageMeta: { ...f.imageMeta, [url]: meta } }));
 
   function addFeature() {
     const value = featureDraft.trim();
@@ -251,6 +262,7 @@ export function PropertyForm({
       features: form.features,
       imageUrl: form.photos[0] ?? "",
       images: form.photos,
+      imageMeta: form.imageMeta,
       description: form.description.trim(),
       status: form.status,
       assignedAgentId: form.assignedAgentId || null,
@@ -479,13 +491,12 @@ export function PropertyForm({
           <button type="button" onClick={addPhotoUrl} className="min-h-11 shrink-0 rounded-xl border border-admin-line px-4 text-sm">Agregar</button>
         </div>
         {form.photos.length > 0 ? (
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {form.photos.map((url, i) => (
-              <li key={url} className="relative overflow-hidden rounded-xl border border-admin-line">
-                {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary admin-supplied host */}
-                <img src={url} alt={`Foto ${i + 1} de la propiedad`} className="h-28 w-full object-cover" />
+              <li key={url} className={`relative overflow-hidden rounded-xl border ${i === previewIndex ? "border-admin-ink" : "border-admin-line"}`}>
+                <PhotoTile url={url} index={i} meta={form.imageMeta[url]} onChange={(m) => setPhotoMeta(url, m)} onSelect={() => setPreviewUrl(url)} />
                 {i === 0 ? (
-                  <span className="absolute left-2 top-2 rounded-full bg-admin-accent px-2 py-0.5 text-caption font-medium text-admin-accent-ink">Portada</span>
+                  <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-admin-accent px-2 py-0.5 text-caption font-medium text-admin-accent-ink">Portada</span>
                 ) : null}
                 <div className="flex justify-between gap-1 p-1.5 text-xs">
                   {i === 0 ? <span /> : (
@@ -496,6 +507,9 @@ export function PropertyForm({
               </li>
             ))}
           </ul>
+        ) : null}
+        {form.photos.length > 0 ? (
+          <PhotoPreview url={form.photos[previewIndex]} index={previewIndex} meta={form.imageMeta[form.photos[previewIndex]]} />
         ) : null}
       </div>
 

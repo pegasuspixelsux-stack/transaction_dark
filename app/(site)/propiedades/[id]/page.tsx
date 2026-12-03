@@ -82,7 +82,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
       <main className="min-h-full">
         {/* Hero Slideshow */}
         {images.length > 0 ? (
-          <PropertySlideshow images={images} title={property.title}>
+          <PropertySlideshow images={images} imageMeta={property.imageMeta} title={property.title}>
             {heroOverlay}
           </PropertySlideshow>
         ) : (

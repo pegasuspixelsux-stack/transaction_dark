@@ -30,6 +30,8 @@ export interface Property {
   type: PropertyType;
   imageUrl: string;
   images?: string[]; // Array of image URLs for slideshow
+  /** Per-image focal point and device visibility, keyed by image URL. */
+  imageMeta?: import("@/lib/image-meta").ImageMetaMap;
   description?: string;
   features?: string[];
   amenities?: string[];

@@ -1,19 +1,34 @@
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
+import { deviceForWidth, focalPosition, isShownOn, type ImageDevice, type ImageMetaMap } from "@/lib/image-meta";
+
+function subscribeResize(cb: () => void) {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+}
+const currentDevice = (): ImageDevice => deviceForWidth(window.innerWidth);
+const serverDevice = (): ImageDevice => "desktop";
 
 interface PropertySlideshowProps {
   images: string[];
+  /** Per-image focal point and device visibility, keyed by URL. */
+  imageMeta?: ImageMetaMap;
   title: string;
   /** Overlay content (tag, title, specs) rendered bottom-left inside the boxed container. */
   children?: ReactNode;
 }
 
-export function PropertySlideshow({ images, title, children }: PropertySlideshowProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
+export function PropertySlideshow({ images: allImages, imageMeta, title, children }: PropertySlideshowProps) {
+  const device = useSyncExternalStore(subscribeResize, currentDevice, serverDevice);
+  // Only the photos chosen for this screen size (all of them if none match).
+  const shown = allImages.filter((url) => isShownOn(imageMeta?.[url], device));
+  const images = shown.length > 0 ? shown : allImages;
+  const [slide, setActiveSlide] = useState(0);
+  const activeSlide = slide % images.length;
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
@@ -65,6 +80,7 @@ export function PropertySlideshow({ images, title, children }: PropertySlideshow
             alt={`${title} - Slide ${index + 1}`}
             fill
             className="object-cover"
+            style={{ objectPosition: focalPosition(imageMeta?.[image]) }}
             priority={index === 0}
           />
         </div>

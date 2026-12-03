@@ -56,6 +56,8 @@ export interface AdminProperty {
   zone?: PropertyZone;
   propertyType?: PropertyType;
   images?: string[];
+  /** Per-image focal point and device visibility, keyed by image URL. */
+  imageMeta?: import("@/lib/image-meta").ImageMetaMap;
   yearBuilt?: number;
   /** Agency listing / reference number shown to staff (N.º de referencia). Unique when set. */
   listingNumber?: string;

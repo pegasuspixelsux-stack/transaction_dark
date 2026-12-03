@@ -33,6 +33,7 @@ function toPublic(p: AdminProperty, cityByZone: Map<string, string>): Property {
     type: (p.propertyType as string) === "penthouse" ? "apartment" : (p.propertyType ?? "house"),
     imageUrl: p.imageUrl,
     images: p.images?.length ? p.images : undefined,
+    imageMeta: p.imageMeta && Object.keys(p.imageMeta).length ? p.imageMeta : undefined,
     description: p.description || undefined,
     features: p.features.length ? p.features : undefined,
     amenities: p.amenities,
