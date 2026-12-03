@@ -296,3 +296,26 @@ html.dark [data-mobile-nav] {
     animation: intro-rise 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
+
+/* Per-screen framing of property photos (see lib/image-meta.ts: viewVars). Later rules win. */
+.view-img {
+  display: var(--v-mp, block);
+  object-position: var(--p-mp, 50% 50%);
+  transform-origin: var(--p-mp, 50% 50%);
+  scale: var(--z-mp, 1);
+}
+@media (orientation: landscape) {
+  .view-img { display: var(--v-ml, block); object-position: var(--p-ml, 50% 50%); transform-origin: var(--p-ml, 50% 50%); scale: var(--z-ml, 1); }
+}
+@media (min-width: 768px) and (orientation: portrait) {
+  .view-img { display: var(--v-tp, block); object-position: var(--p-tp, 50% 50%); transform-origin: var(--p-tp, 50% 50%); scale: var(--z-tp, 1); }
+}
+@media (min-width: 768px) and (orientation: landscape) {
+  .view-img { display: var(--v-tl, block); object-position: var(--p-tl, 50% 50%); transform-origin: var(--p-tl, 50% 50%); scale: var(--z-tl, 1); }
+}
+@media (min-width: 1024px) and (orientation: portrait) {
+  .view-img { display: var(--v-dp, block); object-position: var(--p-dp, 50% 50%); transform-origin: var(--p-dp, 50% 50%); scale: var(--z-dp, 1); }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .view-img { display: var(--v-dl, block); object-position: var(--p-dl, 50% 50%); transform-origin: var(--p-dl, 50% 50%); scale: var(--z-dl, 1); }
+}

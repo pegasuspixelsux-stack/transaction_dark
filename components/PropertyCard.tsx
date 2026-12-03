@@ -1,4 +1,4 @@
-import { coverVariants, deviceClasses, focalPosition } from "@/lib/image-meta";
+import { coverVariants, viewVars } from "@/lib/image-meta";
 import Link from "next/link";
 import { zonePlace } from "@/lib/zones";
 import Image from "next/image";
@@ -40,15 +40,15 @@ export function PropertyCard({
     >
       {imageUrl ? (
         <>
-          {coverVariants(imageUrl, property.images, property.imageMeta).map(({ url, devices }) => (
+          {coverVariants(imageUrl, property.images, property.imageMeta).map(({ url, views }) => (
             <Image
               key={url}
               src={url}
               alt=""
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className={cn("absolute inset-0 h-full w-full object-cover", deviceClasses(devices))}
-              style={{ objectPosition: focalPosition(property.imageMeta?.[url]) }}
+              className={"view-img absolute inset-0 h-full w-full object-cover"}
+              style={viewVars(property.imageMeta?.[url], views)}
             />
           ))}
         </>

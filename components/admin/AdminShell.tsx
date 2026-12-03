@@ -16,6 +16,7 @@ import {
   Shapes,
   SquareKanban,
   Users,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +27,8 @@ import { initials } from "@/lib/admin/utils";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Badge, Button, IconButton, Spinner } from "./ui";
+import { MaintenanceProvider } from "@/lib/admin/maintenance-context";
+import { MaintenanceSwitch } from "./MaintenanceSwitch";
 
 interface NavItem {
   href: string;
@@ -48,6 +51,13 @@ const SETTINGS_ITEM: NavItem = {
   href: "/admin/settings",
   label: "Configuración del sitio",
   Icon: Settings,
+  requires: "config:manage",
+};
+
+const MAINTENANCE_ITEM: NavItem = {
+  href: "/admin/mantenimiento",
+  label: "Página de mantenimiento",
+  Icon: Wrench,
   requires: "config:manage",
 };
 
@@ -96,6 +106,7 @@ export function AdminShell({
 
   const items = NAV.filter((item) => !item.requires || can(item.requires));
   const showSettings = !SETTINGS_ITEM.requires || can(SETTINGS_ITEM.requires);
+  const canMaintain = can("config:manage");
 
   const renderLink = ({ href, label, Icon }: NavItem) => {
     const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
@@ -121,6 +132,7 @@ export function AdminShell({
   };
 
   return (
+    <MaintenanceProvider enabled={canMaintain}>
     <div className="dash flex min-h-screen">
       {drawerOpen ? (
         <button
@@ -161,6 +173,12 @@ export function AdminShell({
         </nav>
 
         <div className="space-y-0.5 border-t border-white/10 px-3 py-3">
+          {canMaintain ? (
+            <>
+              <MaintenanceSwitch variant="nav" collapsed={collapsed} />
+              {renderLink(MAINTENANCE_ITEM)}
+            </>
+          ) : null}
           {showSettings ? renderLink(SETTINGS_ITEM) : null}
           <button
             type="button"
@@ -226,5 +244,6 @@ export function AdminShell({
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pt-10">{children}</main>
       </div>
     </div>
+    </MaintenanceProvider>
   );
 }

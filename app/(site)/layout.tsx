@@ -3,6 +3,9 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { montserrat, playfair } from "@/lib/fonts";
+import { MaintenanceScreen } from "@/components/MaintenanceScreen";
+import { getServerSession } from "@/lib/server/admin-session";
+import { readMaintenance } from "@/lib/server/maintenance-store";
 import { getSiteConfig } from "@/lib/server/public-config";
 import { brandingMetadata } from "@/lib/server/site-metadata";
 import "../globals.css";
@@ -12,15 +15,20 @@ export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" 
 
 /** Title, description, favicon and share preview from the saved settings (Configuración del sitio). */
 export async function generateMetadata(): Promise<Metadata> {
-  const config = await getSiteConfig();
+  const [config, maintenance] = await Promise.all([getSiteConfig(), readMaintenance()]);
   return {
+    ...(maintenance.enabled ? { robots: { index: false, follow: false } } : {}),
     title: config.agency.name,
     description: config.agency.tagline || "Propiedades de autor frente al mar en Punta del Este.",
     ...brandingMetadata(config),
   };
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [maintenance, session] = await Promise.all([readMaintenance(), getServerSession()]);
+  // Visitors get the maintenance page; signed-in staff still see the real site (with a notice).
+  const blocked = maintenance.enabled && !session;
+  const config = blocked ? await getSiteConfig() : null;
   return (
     <html
       lang="es-UY"
@@ -37,11 +45,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col pb-28 sm:pb-0 bg-surface text-ink dark:bg-zinc-950 dark:text-white">
-        <ThemeProvider>
-          <SiteHeader />
-          {children}
-          <MobileBottomNav />
-        </ThemeProvider>
+        {blocked && config ? (
+          <MaintenanceScreen name={config.agency.name} logoUrl={config.agency.logoUrl} message={maintenance.message} />
+        ) : (
+          <ThemeProvider>
+            {maintenance.enabled ? (
+              <p role="status" className="fixed inset-x-0 top-0 z-[100] bg-amber-300 px-4 py-1.5 text-center text-xs text-slate-900">
+                Modo mantenimiento activo: los visitantes no ven el sitio. Solo vos, con tu sesión del panel.
+              </p>
+            ) : null}
+            <SiteHeader />
+            {children}
+            <MobileBottomNav />
+          </ThemeProvider>
+        )}
       </body>
     </html>
   );

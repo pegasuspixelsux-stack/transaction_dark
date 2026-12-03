@@ -13,10 +13,10 @@ import type { PropertyInput } from "@/lib/admin/admin-context";
 import type { PropertyType, PropertyZone } from "@/types/property";
 import { uploadImage } from "@/lib/admin/upload-image";
 import type { PropertyTypeDef } from "@/lib/property-types";
-import type { ImageMeta, ImageMetaMap } from "@/lib/image-meta";
+import { migrateImageMeta, type ImageMeta, type ImageMetaMap } from "@/lib/image-meta";
 import { Button, Field, inputClass } from "./ui";
 import { PhotoTile } from "./PhotoTile";
-import { PhotoPreview } from "./PhotoPreview";
+import { PhotoEditorModal } from "./PhotoEditorModal";
 
 interface FormState {
   title: string;
@@ -97,7 +97,12 @@ function fromProperty(p: AdminProperty): FormState {
     frontage: p.frontage === undefined ? "" : String(p.frontage),
     features: p.features,
     photos: [...new Set([p.imageUrl, ...(p.images ?? [])].filter(Boolean))],
-    imageMeta: p.imageMeta ?? {},
+    imageMeta: Object.fromEntries(
+      Object.entries(p.imageMeta ?? {}).flatMap(([url, m]) => {
+        const migrated = migrateImageMeta(m);
+        return migrated ? [[url, migrated]] : [];
+      }),
+    ),
     description: p.description,
     status: p.status,
     assignedAgentId: p.assignedAgentId ?? "",
@@ -210,8 +215,8 @@ export function PropertyForm({
     setUrlDraft("");
   }
 
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const previewIndex = Math.max(0, form.photos.indexOf(previewUrl ?? ""));
+  /** Index of the photo open in the (single) photo editor, or null when closed. */
+  const [editing, setEditing] = useState<number | null>(null);
 
   const makeCover = (i: number) => set("photos", [form.photos[i], ...form.photos.filter((_, j) => j !== i)]);
   const removePhoto = (i: number) => set("photos", form.photos.filter((_, j) => j !== i));
@@ -493,8 +498,8 @@ export function PropertyForm({
         {form.photos.length > 0 ? (
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {form.photos.map((url, i) => (
-              <li key={url} className={`relative overflow-hidden rounded-xl border ${i === previewIndex ? "border-admin-ink" : "border-admin-line"}`}>
-                <PhotoTile url={url} index={i} meta={form.imageMeta[url]} onChange={(m) => setPhotoMeta(url, m)} onSelect={() => setPreviewUrl(url)} />
+              <li key={url} className="relative overflow-hidden rounded-xl border border-admin-line">
+                <PhotoTile url={url} index={i} meta={form.imageMeta[url]} onEdit={() => setEditing(i)} />
                 {i === 0 ? (
                   <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-admin-accent px-2 py-0.5 text-caption font-medium text-admin-accent-ink">Portada</span>
                 ) : null}
@@ -508,8 +513,15 @@ export function PropertyForm({
             ))}
           </ul>
         ) : null}
-        {form.photos.length > 0 ? (
-          <PhotoPreview url={form.photos[previewIndex]} index={previewIndex} meta={form.imageMeta[form.photos[previewIndex]]} />
+        {editing !== null && form.photos[editing] ? (
+          <PhotoEditorModal
+            photos={form.photos}
+            index={editing}
+            meta={(u) => form.imageMeta[u]}
+            onChange={setPhotoMeta}
+            onIndex={setEditing}
+            onClose={() => setEditing(null)}
+          />
         ) : null}
       </div>
 

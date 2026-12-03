@@ -1,7 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { coverVariants, deviceClasses, focalPosition } from "@/lib/image-meta";
+import { coverVariants, viewVars } from "@/lib/image-meta";
 import Image from "next/image";
 import type { Property } from "@/types/property";
 
@@ -16,7 +15,7 @@ export function HeroSlideshow({ properties, active }: { properties: Property[]; 
         <link key={p.id} rel="preload" as="image" href={p.imageUrl} />
       ))}
 
-      {coverVariants(current.imageUrl, current.images, current.imageMeta).map(({ url, devices }) => (
+      {coverVariants(current.imageUrl, current.images, current.imageMeta).map(({ url, views }) => (
         <Image
           key={`${current.id}-${url}`}
           src={url}
@@ -25,8 +24,8 @@ export function HeroSlideshow({ properties, active }: { properties: Property[]; 
           loading="eager"
           fetchPriority="high"
           sizes="100vw"
-          className={cn("object-cover motion-safe:animate-[heroSlide_1400ms_ease-out]", deviceClasses(devices))}
-          style={{ objectPosition: focalPosition(current.imageMeta?.[url]) }}
+          className={"view-img object-cover motion-safe:animate-[heroSlide_1400ms_ease-out]"}
+          style={viewVars(current.imageMeta?.[url], views)}
         />
       ))}
 

@@ -4,14 +4,14 @@ import { useState, useEffect, useSyncExternalStore, type ReactNode } from "react
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
-import { deviceForWidth, focalPosition, isShownOn, type ImageDevice, type ImageMetaMap } from "@/lib/image-meta";
+import { resolveView, viewForWindow, viewVars, type ImageMetaMap, type ViewKey } from "@/lib/image-meta";
 
 function subscribeResize(cb: () => void) {
   window.addEventListener("resize", cb);
   return () => window.removeEventListener("resize", cb);
 }
-const currentDevice = (): ImageDevice => deviceForWidth(window.innerWidth);
-const serverDevice = (): ImageDevice => "desktop";
+const currentView = (): ViewKey => viewForWindow(window.innerWidth, window.innerHeight);
+const serverView = (): ViewKey => "desktop-landscape";
 
 interface PropertySlideshowProps {
   images: string[];
@@ -23,9 +23,9 @@ interface PropertySlideshowProps {
 }
 
 export function PropertySlideshow({ images: allImages, imageMeta, title, children }: PropertySlideshowProps) {
-  const device = useSyncExternalStore(subscribeResize, currentDevice, serverDevice);
+  const view = useSyncExternalStore(subscribeResize, currentView, serverView);
   // Only the photos chosen for this screen size (all of them if none match).
-  const shown = allImages.filter((url) => isShownOn(imageMeta?.[url], device));
+  const shown = allImages.filter((url) => resolveView(imageMeta?.[url], view).shown);
   const images = shown.length > 0 ? shown : allImages;
   const [slide, setActiveSlide] = useState(0);
   const activeSlide = slide % images.length;
@@ -79,8 +79,8 @@ export function PropertySlideshow({ images: allImages, imageMeta, title, childre
             src={image}
             alt={`${title} - Slide ${index + 1}`}
             fill
-            className="object-cover"
-            style={{ objectPosition: focalPosition(imageMeta?.[image]) }}
+            className="view-img object-cover"
+            style={viewVars(imageMeta?.[image])}
             priority={index === 0}
           />
         </div>
