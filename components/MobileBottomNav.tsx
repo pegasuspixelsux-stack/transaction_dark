@@ -14,7 +14,7 @@ const ITEMS = [
 ];
 
 const itemClass =
-  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.6875rem] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand";
+  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.6875rem] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-400";
 
 /**
  * Floating pill stuck to the bottom of the screen, with a button for each section. Mobile only.
@@ -51,7 +51,7 @@ export function MobileBottomNav() {
                 className={cn(
                   itemClass,
                   active
-                    ? "bg-brand text-white"
+                    ? "bg-sky-400 text-slate-950"
                     : "text-ink-muted hover:bg-surface-raised hover:text-ink active:bg-surface-raised",
                 )}
               >

@@ -237,10 +237,10 @@ export function AGenteConcierge({
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            className="fixed bottom-[max(14svh,6rem)] right-4 sm:bottom-6 sm:right-6 z-50 flex size-14 items-center justify-center rounded-full sm:size-auto sm:rounded-none sm:gap-2.5 bg-[#0d0d0d] sm:px-5 sm:py-3.5 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="fixed bottom-[max(14svh,6rem)] right-4 sm:bottom-6 sm:right-6 z-50 flex size-14 items-center justify-center rounded-full sm:size-auto sm:rounded-none sm:gap-2.5 bg-sky-400 sm:bg-[#0d0d0d] sm:px-5 sm:py-3.5 text-[#f5f5f0] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-colors hover:bg-sky-300 sm:hover:bg-[#161616] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
             aria-label="Abrir el asistente AGENTE"
           >
-            <MessageCircle className="size-6 text-sky-400 sm:size-4" />
+            <MessageCircle className="size-6 text-slate-950 sm:size-4 sm:text-sky-400" />
             <span className="hidden text-[0.7rem] uppercase tracking-[0.24em] sm:inline">AGENTE</span>
           </motion.button>
         )}
