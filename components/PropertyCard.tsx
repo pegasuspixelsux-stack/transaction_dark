@@ -17,8 +17,11 @@ export function PropertyCard({
   property: Property;
   /** Featured layout: "Zone, City" sits above the title and the dorms / baños / m² row is omitted. */
   featured?: boolean;
-  /** White card with a square photo; "Zone, City", title, price and arrow below it. Use together with `featured`. */
-  stacked?: boolean;
+  /**
+   * White card with "Zone, City", title, price and arrow below the photo. Use together with `featured`.
+   * `true`: square photo (Destacadas). `"grid"`: 4:3 photo (Propiedades list).
+   */
+  stacked?: boolean | "grid";
 }) {
   const { id, title, zone, city, bedrooms, bathrooms, area, imageUrl } = property;
 
@@ -90,7 +93,14 @@ export function PropertyCard({
         aria-label={`${title}, ${displayPrice(property)}. Ver ficha completa`}
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-white text-ink transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:opacity-90"
       >
-        <div className="relative aspect-square overflow-hidden bg-neutral-950 text-white">{photo}</div>
+        <div
+          className={cn(
+            "relative overflow-hidden bg-neutral-950 text-white",
+            stacked === "grid" ? "aspect-[4/3]" : "aspect-square",
+          )}
+        >
+          {photo}
+        </div>
         <div className="flex flex-1 flex-col justify-between gap-4 p-6">
           <div>
             <p className="mb-2 text-xs uppercase tracking-luxury text-ink-muted">{tag}</p>

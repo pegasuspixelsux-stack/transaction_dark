@@ -51,6 +51,8 @@ export default async function PropiedadesPage({
   return (
     <>
     {/* Bottom padding matches the site's section rhythm before the footer. */}
+    {/* Same background as the homepage's Destacadas section, full width; cards are white on it. */}
+    <div className="bg-surface-raised">
     <main className="container-page pb-12 pt-16 sm:pb-16 sm:pt-28">
       <header className="mb-6 sm:mb-12 max-w-2xl">
         <p className="hidden sm:block text-xs uppercase tracking-luxury text-ink-muted">Cartera</p>
@@ -78,7 +80,7 @@ export default async function PropiedadesPage({
               <summary className="cursor-pointer text-xs uppercase tracking-luxury text-ink-muted transition-colors hover:text-ink">
                 Búsqueda avanzada
               </summary>
-              <div className="mt-6 border border-hairline bg-surface-raised p-6">
+              <div className="mt-6 border border-hairline bg-white p-6">
                 <PropertyFilters zones={zoneList} types={typeList} />
               </div>
             </details>
@@ -88,7 +90,7 @@ export default async function PropiedadesPage({
             <>
               <div className="grid gap-4 sm:grid-cols-2">
                 {paginatedResults.map((property) => (
-                  <PropertyCard key={property.id} property={property} featured />
+                  <PropertyCard key={property.id} property={property} featured stacked="grid" />
                 ))}
               </div>
 
@@ -97,7 +99,7 @@ export default async function PropiedadesPage({
                   {page > 1 && (
                     <Link
                       href={`?page=${page - 1}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
-                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised dark:border-white/10 dark:hover:bg-zinc-900"
+                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-white dark:border-white/10 dark:hover:bg-zinc-900"
                     >
                       Anterior
                     </Link>
@@ -109,7 +111,7 @@ export default async function PropiedadesPage({
                       href={`?page=${p}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
                       className={`px-3 py-2 text-xs uppercase tracking-luxury transition-colors ${
                         p === page
-                          ? "border border-hairline bg-surface-raised dark:border-white/10 dark:bg-zinc-900"
+                          ? "border border-hairline bg-white dark:border-white/10 dark:bg-zinc-900"
                           : "text-ink-muted hover:text-ink dark:text-white/75 dark:hover:text-white"
                       }`}
                     >
@@ -120,7 +122,7 @@ export default async function PropiedadesPage({
                   {page < totalPages && (
                     <Link
                       href={`?page=${page + 1}${sp.zona ? `&zona=${sp.zona}` : ""}${sp.tipo ? `&tipo=${sp.tipo}` : ""}${sp.precioMax ? `&precioMax=${sp.precioMax}` : ""}${sp.dormMin ? `&dormMin=${sp.dormMin}` : ""}`}
-                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-surface-raised dark:border-white/10 dark:hover:bg-zinc-900"
+                      className="px-3 py-2 border border-hairline text-xs uppercase tracking-luxury transition-colors hover:bg-white dark:border-white/10 dark:hover:bg-zinc-900"
                     >
                       Siguiente
                     </Link>
@@ -129,13 +131,14 @@ export default async function PropiedadesPage({
               )}
             </>
           ) : (
-            <p className="border border-hairline bg-surface-raised px-6 py-10 text-center text-ink-muted">
+            <p className="border border-hairline bg-white px-6 py-10 text-center text-ink-muted">
               Ninguna propiedad coincide con los filtros seleccionados.
             </p>
           )}
         </div>
       </div>
     </main>
+    </div>
     {/* Footer outside <main>: full width, like every other page. */}
     <SiteFooter />
     {isAgentEnabled(config) ? (
