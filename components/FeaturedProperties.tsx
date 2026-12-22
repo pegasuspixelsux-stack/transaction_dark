@@ -25,7 +25,7 @@ export async function FeaturedProperties() {
       <div className="-mx-3 flex snap-x snap-mandatory scroll-px-3 gap-4 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
         {featured.slice(0, 5).map((property) => (
           <div key={property.id} className="w-[85%] shrink-0 snap-start">
-            <PropertyCard property={property} featured />
+            <PropertyCard property={property} featured stacked />
           </div>
         ))}
       </div>
@@ -33,12 +33,12 @@ export async function FeaturedProperties() {
       <div className="hidden sm:block">
         <div className="grid gap-8 sm:grid-cols-2">
           {featured.slice(0, 2).map((property) => (
-            <PropertyCard key={property.id} property={property} featured />
+            <PropertyCard key={property.id} property={property} featured stacked />
           ))}
         </div>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {featured.slice(2, 5).map((property) => (
-            <PropertyCard key={property.id} property={property} featured />
+            <PropertyCard key={property.id} property={property} featured stacked />
           ))}
         </div>
       </div>

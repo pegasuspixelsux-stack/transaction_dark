@@ -64,43 +64,31 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
     property.frontage ? { icon: MoveHorizontal, text: `Frente ${property.frontage.toLocaleString("es-UY")} m` } : null,
   ].filter((x): x is NonNullable<typeof x> => x !== null);
 
-  // Reference, place and title overlay the hero photo on every screen size.
-  const heroOverlay = (
-    <div className="text-white">
-      <p className="mb-2 text-xl font-light tracking-tight drop-shadow-md md:text-2xl">{displayPrice(property)}</p>
-      <p className="text-xs uppercase tracking-luxury text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
-        Ref. {property.id} · {zonePlace(property.zone, property.city)}
-      </p>
-      {/* Phones: wraps. Desktop: one line across the full content width; a longer title ends in "…" (full title on hover). */}
-      <h1
-        title={property.title}
-        className="mt-2 w-full font-display text-3xl font-normal leading-tight tracking-tight drop-shadow-md md:truncate md:text-5xl"
-      >
-        {property.title}
-      </h1>
-    </div>
-  );
-
   return (
     <>
       <main className="min-h-full">
         {/* Hero Slideshow */}
         {images.length > 0 ? (
-          <PropertySlideshow images={images} imageMeta={property.imageMeta} title={property.title}>
-            {heroOverlay}
-          </PropertySlideshow>
+          <PropertySlideshow images={images} imageMeta={property.imageMeta} title={property.title} />
         ) : (
           <section className="relative flex h-[calc(100dvh-var(--nav-gap)-var(--nav-pill)-0.75rem+var(--intro-overlap))] min-h-[30rem] sm:h-auto sm:min-h-dvh w-full items-center justify-center overflow-hidden bg-neutral-950 text-xs uppercase tracking-luxury text-white/60">
             Fotos próximamente
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-[9svh] z-10 md:bottom-8">
-              <div className="mx-auto w-full max-w-[calc(1400px+4rem)] px-6 normal-case tracking-normal md:px-8">{heroOverlay}</div>
-            </div>
           </section>
         )}
 
         {/* Property Info Section: 60% description + features, 40% price, agent and map (stacked below lg). */}
-        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1400px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-32">
+        <section className="relative z-20 -mt-[6svh] mx-auto w-full max-w-[calc(1400px+4rem)] rounded-t-xl bg-surface px-6 pb-24 pt-10 sm:mt-0 sm:rounded-none sm:pb-32 md:px-8 md:pt-16">
+          {/* Reference, place, title and price sit below the hero photo. */}
+          <header className="mb-10 md:mb-16">
+            <p className="text-xs uppercase tracking-luxury text-ink-muted dark:text-white/75">
+              Ref. {property.id} · {zonePlace(property.zone, property.city)}
+            </p>
+            <h1 className="mt-3 font-display text-3xl font-normal leading-tight tracking-tight text-ink dark:text-white md:text-5xl">
+              {property.title}
+            </h1>
+            {/* Desktop shows the price in the side column. */}
+            <p className="mt-3 text-xl text-ink dark:text-white md:text-2xl lg:hidden">{displayPrice(property)}</p>
+          </header>
           <div className="grid gap-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             {/* Left: specs, description, features and amenities */}
             <div className="min-w-0">

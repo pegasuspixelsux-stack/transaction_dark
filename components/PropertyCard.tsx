@@ -12,10 +12,13 @@ const textShadow = "[text-shadow:0_1px_6px_rgba(0,0,0,0.5)]";
 export function PropertyCard({
   property,
   featured = false,
+  stacked = false,
 }: {
   property: Property;
   /** Featured layout: "Zone, City" sits above the title and the dorms / baños / m² row is omitted. */
   featured?: boolean;
+  /** White card with a square photo; "Zone, City", title, price and arrow below it. Use together with `featured`. */
+  stacked?: boolean;
 }) {
   const { id, title, zone, city, bedrooms, bathrooms, area, imageUrl } = property;
 
@@ -28,6 +31,85 @@ export function PropertyCard({
   // "Playa Brava, Punta del Este": zone plus its city from the Zonas page.
   const tag = zonePlace(zone, city);
 
+  const photo = imageUrl ? (
+    coverVariants(imageUrl, property.images, property.imageMeta).map(({ url, views }) => (
+      <Image
+        key={url}
+        src={url}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        className="view-img absolute inset-0 h-full w-full object-cover"
+        style={viewVars(property.imageMeta?.[url], views)}
+      />
+    ))
+  ) : (
+    <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs uppercase tracking-luxury text-white/70">
+      <ImageOff className="size-4" aria-hidden />
+      Foto próximamente
+    </div>
+  );
+
+  const arrow = (
+    <ArrowUpRight className="size-5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+  );
+
+  const badges = (
+    <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-6 text-white">
+      <p className="rounded-full border border-white/20 bg-neutral-950/40 px-4 py-2 text-base backdrop-blur-md">
+        {displayPrice(property)}
+      </p>
+      <span
+        aria-hidden
+        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-neutral-950/40 backdrop-blur-md"
+      >
+        {arrow}
+      </span>
+    </div>
+  );
+
+  const media = (
+    <>
+      {photo}
+      <div
+        aria-hidden
+        className={cn(
+          "absolute inset-0 bg-gradient-to-t",
+          featured
+            ? "from-neutral-950/90 via-neutral-950/40 via-20% to-transparent to-40%"
+            : "from-neutral-950/80 via-neutral-950/50 to-transparent",
+        )}
+      />
+    </>
+  );
+
+  if (stacked) {
+    return (
+      <Link
+        href={`/propiedades/${id}`}
+        aria-label={`${title}, ${displayPrice(property)}. Ver ficha completa`}
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-white text-ink transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:opacity-90"
+      >
+        <div className="relative aspect-square overflow-hidden bg-neutral-950 text-white">{photo}</div>
+        <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+          <div>
+            <p className="mb-2 text-xs uppercase tracking-luxury text-ink-muted">{tag}</p>
+            <h3 className="font-display text-2xl font-normal tracking-tight">{title}</h3>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
+            <p className="text-xl">{displayPrice(property)}</p>
+            <span
+              aria-hidden
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-hairline"
+            >
+              {arrow}
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={`/propiedades/${id}`}
@@ -38,35 +120,7 @@ export function PropertyCard({
         featured && "rounded-xl max-sm:aspect-[4/5] max-sm:h-auto",
       )}
     >
-      {imageUrl ? (
-        <>
-          {coverVariants(imageUrl, property.images, property.imageMeta).map(({ url, views }) => (
-            <Image
-              key={url}
-              src={url}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className={"view-img absolute inset-0 h-full w-full object-cover"}
-              style={viewVars(property.imageMeta?.[url], views)}
-            />
-          ))}
-        </>
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs uppercase tracking-luxury text-white/70">
-          <ImageOff className="size-4" aria-hidden />
-          Foto próximamente
-        </div>
-      )}
-      <div
-        aria-hidden
-        className={cn(
-          "absolute inset-0 bg-gradient-to-t",
-          featured
-            ? "from-neutral-950/90 via-neutral-950/40 via-20% to-transparent to-40%"
-            : "from-neutral-950/80 via-neutral-950/50 to-transparent",
-        )}
-      />
+      {media}
 
       {!featured ? (
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-6 text-xs uppercase tracking-luxury text-white/80">
@@ -74,17 +128,7 @@ export function PropertyCard({
           <p className={`shrink-0 ${textShadow}`}>Ref. {id}</p>
         </div>
       ) : (
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-6 text-white">
-          <p className="rounded-full border border-white/20 bg-neutral-950/40 px-4 py-2 text-base backdrop-blur-md">
-            {displayPrice(property)}
-          </p>
-          <span
-            aria-hidden
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-neutral-950/40 backdrop-blur-md"
-          >
-            <ArrowUpRight className="size-5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
-          </span>
-        </div>
+        badges
       )}
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6">

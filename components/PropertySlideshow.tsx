@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { WatermarkIcon } from "@/components/WatermarkIcon";
@@ -18,11 +18,9 @@ interface PropertySlideshowProps {
   /** Per-image focal point and device visibility, keyed by URL. */
   imageMeta?: ImageMetaMap;
   title: string;
-  /** Overlay content (tag, title, specs) rendered bottom-left inside the boxed container. */
-  children?: ReactNode;
 }
 
-export function PropertySlideshow({ images: allImages, imageMeta, title, children }: PropertySlideshowProps) {
+export function PropertySlideshow({ images: allImages, imageMeta, title }: PropertySlideshowProps) {
   const view = useSyncExternalStore(subscribeResize, currentView, serverView);
   // Only the photos chosen for this screen size (all of them if none match).
   const shown = allImages.filter((url) => resolveView(imageMeta?.[url], view).shown);
@@ -115,19 +113,15 @@ export function PropertySlideshow({ images: allImages, imageMeta, title, childre
         <ChevronRight size={24} />
       </button>
 
-      {/* Full-width dark gradient along the bottom edge, behind the Ref./title text. */}
+      {/* Dark gradient along the bottom edge, behind the slide dots and counter. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-72 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:h-56"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-48 bg-gradient-to-t from-black/50 to-transparent md:h-32"
       />
 
-      {/* Bottom-left overlay, aligned with the 1400px page grid */}
+      {/* Slide dots and counter, aligned with the 1400px page grid */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[9svh] z-10 md:pointer-events-auto md:bottom-8">
-        <div className="mx-auto flex w-full max-w-[calc(1400px+4rem)] items-end justify-between gap-6 px-6 md:px-8">
-          {/* Takes all the width left of the slide controls (the title truncates inside it). */}
-          <div className="relative isolate min-w-0 flex-1">
-            {children}
-          </div>
+        <div className="mx-auto flex w-full max-w-[calc(1400px+4rem)] items-end justify-end px-6 md:px-8">
           {images.length > 1 ? (
             <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
               <div className="flex gap-2">
